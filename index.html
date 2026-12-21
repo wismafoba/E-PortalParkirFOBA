@@ -104,6 +104,24 @@
       will-change: transform;
       animation: marqueeRightToLeft 18s linear infinite;
     }
+    @keyframes alertTriangleMotion {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      20% { transform: translateY(-2px) scale(1.06) rotate(-5deg); }
+      40% { transform: translateY(-2px) scale(1.06) rotate(5deg); }
+      60% { transform: translateY(-1px) scale(1.03) rotate(-3deg); }
+      80% { transform: translateY(0) scale(1.01) rotate(2deg); }
+    }
+    .animate-alert-triangle {
+      animation: alertTriangleMotion 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes alertRingPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+    }
+    .animate-alert-ring {
+      animation: alertRingPulse 1.8s ease-out infinite;
+    }
 
     /* =========================================================================
        PRINT STYLES (A4 PORTRAIT REPORT)
@@ -343,8 +361,8 @@
 
     <!-- Not Found Alert -->
     <div id="notFoundCard" class="hidden card-surface rounded-2xl p-4 border-red-500/40 bg-red-950/20 text-center space-y-2.5 fade-in-up">
-      <div class="w-11 h-11 rounded-full bg-red-500/15 border border-red-500/35 flex items-center justify-center mx-auto text-red-400">
-        <svg class="w-5.5 h-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="w-11 h-11 rounded-full bg-red-500/15 border border-red-500/35 flex items-center justify-center mx-auto text-red-400 animate-alert-ring">
+        <svg class="w-5.5 h-5.5 animate-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 9v4"/><path d="M12 17h.01"/>
           <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
         </svg>
@@ -509,47 +527,27 @@
           <div class="text-[8.5px] text-gray-500">Terdaftar di sistem</div>
         </div>
         <div class="border border-emerald-400 rounded-md px-3 py-2 bg-emerald-50/80">
-          <div id="printLunasLabel" class="text-[8.5px] font-bold uppercase tracking-wider text-emerald-800">Lunas Bulan Ini</div>
+          <div class="text-[8.5px] font-bold uppercase tracking-wider text-emerald-800">Lunas Bulan Ini</div>
           <div id="printLunasCount" class="text-[15px] font-extrabold text-emerald-800 mt-0.5">0 Unit</div>
           <div id="printLunasPercent" class="text-[8.5px] text-emerald-700">0% dari total unit</div>
         </div>
         <div class="border border-red-400 rounded-md px-3 py-2 bg-red-50/80">
-          <div id="printMenunggakLabel" class="text-[8.5px] font-bold uppercase tracking-wider text-red-800">Menunggak</div>
+          <div class="text-[8.5px] font-bold uppercase tracking-wider text-red-800">Menunggak</div>
           <div id="printMenunggakCount" class="text-[15px] font-extrabold text-red-700 mt-0.5">0 Unit</div>
           <div id="printTotalPiutang" class="text-[8.5px] font-semibold text-red-700">Tagihan: Rp 0</div>
         </div>
         <div class="border border-emerald-400 rounded-md px-3 py-2 bg-emerald-50/80">
-          <div id="printMasukLabel" class="text-[8.5px] font-bold uppercase tracking-wider text-emerald-800">Kas Masuk Bulan Ini</div>
+          <div class="text-[8.5px] font-bold uppercase tracking-wider text-emerald-800">Kas Masuk Bulan Ini</div>
           <div id="printTotalMasuk" class="text-[14px] font-extrabold text-emerald-800 mt-0.5">Rp 0</div>
           <div class="text-[8.5px] text-emerald-700">Terkonfirmasi lunas</div>
         </div>
       </div>
 
-      <!-- Structured Member Table -->
+      <!-- Structured Member Table (Rendered dynamically via JS with page breaks) -->
       <div class="text-[9.5px] font-bold uppercase tracking-wider text-gray-700 mb-2">
         Rincian Status Pembayaran Seluruh Member
       </div>
-      <div id="printTablesContainer" class="space-y-4">
-        <table class="w-full border-collapse text-[8.5px] leading-snug table-fixed">
-          <thead>
-            <tr class="bg-gray-900 text-white">
-              <th class="border border-gray-800 px-1.5 py-2 text-center font-bold w-[5%]">No</th>
-              <th class="border border-gray-800 px-2 py-2 text-left font-bold w-[22%]">Nama Pemilik</th>
-              <th class="border border-gray-800 px-2 py-2 text-left font-bold w-[17%]">No. Plat</th>
-              <th class="border border-gray-800 px-2 py-2 text-left font-bold w-[21%]">Jenis &amp; Warna</th>
-              <th class="border border-gray-800 px-1.5 py-2 text-center font-bold w-[11%]">Tgl. Bayar</th>
-              <th class="border border-gray-800 px-1.5 py-2 text-center font-bold w-[11%]">Status</th>
-              <th class="border border-gray-800 px-2 py-2 text-right font-bold w-[13%]">Tunggakan</th>
-            </tr>
-          </thead>
-          <tbody id="printTableBody">
-            <!-- Populated via JS before print/PDF -->
-          </tbody>
-          <tfoot id="printTableFoot">
-            <!-- Populated via JS before print/PDF -->
-          </tfoot>
-        </table>
-      </div>
+      <div id="printTablesContainer" class="space-y-4"></div>
 
       <!-- Footer: Official Payment Info & Signature Block -->
       <div class="mt-5 pt-3 border-t border-gray-300 flex items-start justify-between gap-6 text-[9px] text-gray-700" style="page-break-inside: avoid; break-inside: avoid;">
@@ -1177,15 +1175,9 @@
         (m.platsList || [m.plat]).some(p => normalizePlate(p) === normQuery)
       );
 
-      // Priority 2: Partial plate match or name match
-      if (!match) {
-        match = members.find(m => {
-          const platsMatch = (m.platsList || [m.plat]).some(p =>
-            normQuery.length >= 2 && normalizePlate(p).includes(normQuery)
-          );
-          const nameMatch = m.nama.toLowerCase().includes(lowerQuery);
-          return platsMatch || nameMatch;
-        });
+      // Priority 2: Exact or partial name match only if query contains NO digits (prevents partial plate like "B15" matching randomly)
+      if (!match && !/\d/.test(rawQuery)) {
+        match = members.find(m => m.nama.toLowerCase().includes(lowerQuery));
       }
 
       if (match) {
@@ -1586,7 +1578,7 @@
       // Urutkan Lunas dari tanggal pembayaran paling awal (atas) hingga terakhir (bawah)
       lunasOnly.sort((a, b) => getMemberPaidSortScore(a) - getMemberPaidSortScore(b));
 
-      const sortedForPrint = [...menunggakOnly, ...lunasOnly, ...penghuniOnly];
+      const sortedForPrint = [...penghuniOnly, ...lunasOnly, ...menunggakOnly];
 
       let totalMasuk = 0;
       lunasOnly.forEach(m => {
@@ -1656,7 +1648,7 @@
           <tfoot>
             <tr class="bg-gray-900 text-white font-bold">
               <td colspan="7" class="border border-gray-800 px-2 py-2 text-center text-[8.5px]">
-                TOTAL KESELURUHAN = ${total} UNIT (${totalLunasAll} LUNAS • ${menunggakOnly.length} MENUNGGAK)
+                TOTAL KESELURUHAN = ${total} UNIT (${penghuniOnly.length} KHUSUS • ${lunasOnly.length} LUNAS • ${menunggakOnly.length} MENUNGGAK)
               </td>
             </tr>
           </tfoot>
