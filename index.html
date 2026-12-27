@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ePortal Parkir FOBA — Member Parkir</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -69,12 +69,12 @@
     }
     .card-surface {
       background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
     }
     .card-inner {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
     }
     @keyframes spin-slow {
       from { transform: rotate(0deg); }
@@ -140,6 +140,7 @@
         print-color-adjust: exact !important;
       }
       #appScreenWrapper,
+      #bottomNavbar,
       #toast,
       #printPreviewToolbar {
         display: none !important;
@@ -171,7 +172,7 @@
 <body class="font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
   <!-- Main Mobile-First Container (Hidden when printing) -->
-  <div id="appScreenWrapper" class="max-w-md mx-auto px-4 pt-1 pb-12 space-y-2.5">
+  <div id="appScreenWrapper" class="max-w-md mx-auto px-4 pt-1 pb-24 space-y-2.5">
 
     <!-- 1. HEADER -->
     <header class="sticky top-0 z-40 -mx-4 px-4 py-2.5 bg-[#f4f7f6]/90 backdrop-blur-md border-b border-slate-200/70 flex items-center justify-between gap-3 transition-all">
@@ -229,6 +230,8 @@
       </div>
     </header>
 
+    <!-- PAGE: HOME -->
+    <div id="pageHome" class="space-y-2.5">
     <!-- Running Marquee Pop-up: Inputan Masuk Terbaru (Kanan ke Kiri) -->
     <button id="latestPaidMarqueeBar" type="button" onclick="inspectLatestPaidFromMarquee()"
       class="hidden w-full flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 overflow-hidden cursor-pointer hover:bg-emerald-100/70 transition shadow-sm">
@@ -260,7 +263,7 @@
         </svg>
         <input id="searchInput" type="text" autocomplete="off"
           placeholder="B1234ABC / B-1234-ABC / b 1234 abc / NAMA"
-          class="w-full px-10 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none text-sm font-bold text-slate-900 text-center placeholder:text-[10px] placeholder:tracking-tight placeholder:text-slate-400 placeholder:font-normal placeholder:text-center uppercase transition" />
+          class="w-full px-10 py-3 rounded-2xl bg-slate-100/80 border-2 border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm font-bold text-slate-900 text-center placeholder:text-[10px] placeholder:tracking-tight placeholder:text-slate-500 placeholder:font-medium placeholder:text-center uppercase transition" />
         <button id="btnClearSearch" type="button" onclick="clearSearch()" aria-label="Hapus pencarian"
           class="hidden absolute right-2.5 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -406,7 +409,10 @@
       </div>
       <p id="notFoundText" class="text-xs text-slate-600">Tidak ada member parkir yang cocok dengan pencarian Anda.</p>
     </div>
+    </div> <!-- /PAGE: HOME -->
 
+    <!-- PAGE: LAPORAN -->
+    <div id="pageLaporan" class="hidden space-y-2.5">
     <!-- 4. SUMMARY PANEL — BULAN BERJALAN -->
     <section class="card-surface rounded-3xl p-4 sm:p-5 space-y-4">
       <div>
@@ -418,59 +424,59 @@
       <div class="grid grid-cols-2 gap-2.5">
         <!-- Total Unit -->
         <button type="button" id="cardTotal" onclick="selectSummaryFilter('all')"
-          class="text-left p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-slate-100/70 transition cursor-pointer relative">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Unit</div>
+          class="text-left p-3.5 rounded-2xl bg-slate-100/90 border-2 border-slate-300 hover:border-slate-400 hover:bg-slate-200/60 transition cursor-pointer relative">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Total Unit</div>
           <div id="sumTotalUnit" class="text-2xl font-extrabold text-slate-900 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-slate-500">Terdaftar aktif</span>
-            <span class="text-[9px] text-slate-400">▾</span>
+            <span class="text-[10.5px] text-slate-600">Terdaftar aktif</span>
+            <span class="text-[9px] text-slate-500">▾</span>
           </div>
         </button>
 
         <!-- Lunas Bulan Berjalan -->
         <button type="button" id="cardLunas" onclick="selectSummaryFilter('lunas')"
-          class="text-left p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 hover:border-emerald-300 hover:bg-emerald-50 transition cursor-pointer relative">
-          <div id="cardLunasLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Lunas Des 2026</div>
-          <div id="sumLunas" class="text-2xl font-extrabold text-emerald-600 mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-emerald-100/75 border-2 border-emerald-400 hover:border-emerald-500 hover:bg-emerald-100 transition cursor-pointer relative">
+          <div id="cardLunasLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Lunas Des 2026</div>
+          <div id="sumLunas" class="text-2xl font-extrabold text-emerald-700 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-emerald-700/70">Sudah bayar</span>
-            <span class="text-[9px] text-emerald-500">▾</span>
+            <span class="text-[10.5px] text-emerald-800/80">Sudah bayar</span>
+            <span class="text-[9px] text-emerald-600">▾</span>
           </div>
         </button>
 
         <!-- Menunggak Bulan Berjalan -->
         <button type="button" id="cardMenunggak" onclick="selectSummaryFilter('menunggak')"
-          class="text-left p-3.5 rounded-2xl bg-red-50/80 border border-red-200 hover:border-red-300 hover:bg-red-50 transition cursor-pointer relative">
-          <div id="cardMenunggakLabel" class="text-[10px] font-bold uppercase tracking-wider text-red-700">Menunggak Des 2026</div>
-          <div id="sumMenunggak" class="text-2xl font-extrabold text-red-600 mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-red-100/75 border-2 border-red-400 hover:border-red-500 hover:bg-red-100 transition cursor-pointer relative">
+          <div id="cardMenunggakLabel" class="text-[10px] font-bold uppercase tracking-wider text-red-800">Menunggak Des 2026</div>
+          <div id="sumMenunggak" class="text-2xl font-extrabold text-red-700 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-red-700/70">Perlu tindak lanjut</span>
-            <span class="text-[9px] text-red-500">▾</span>
+            <span class="text-[10.5px] text-red-800/80">Perlu tindak lanjut</span>
+            <span class="text-[9px] text-red-600">▾</span>
           </div>
         </button>
 
         <!-- Total Masuk Bulan Berjalan -->
         <button type="button" id="cardMasuk" onclick="selectSummaryFilter('lunas')"
-          class="text-left p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 hover:border-emerald-300 hover:bg-emerald-50 transition cursor-pointer relative">
-          <div id="cardMasukLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Total Masuk Des 2026</div>
-          <div id="sumTotalMasuk" class="text-[16.5px] sm:text-[17.5px] font-extrabold text-emerald-600 mt-2 leading-none truncate tabular-nums">Rp 0</div>
+          class="text-left p-3.5 rounded-2xl bg-emerald-100/75 border-2 border-emerald-400 hover:border-emerald-500 hover:bg-emerald-100 transition cursor-pointer relative">
+          <div id="cardMasukLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Total Masuk Des 2026</div>
+          <div id="sumTotalMasuk" class="text-[16.5px] sm:text-[17.5px] font-extrabold text-emerald-700 mt-2 leading-none truncate tabular-nums">Rp 0</div>
           <div class="flex items-center justify-between mt-2.5">
-            <span class="text-[10px] text-emerald-700/70">Kas bulan ini</span>
-            <span class="text-[9px] text-emerald-500">▾</span>
+            <span class="text-[10px] text-emerald-800/80">Kas bulan ini</span>
+            <span class="text-[9px] text-emerald-600">▾</span>
           </div>
         </button>
 
         <!-- Penghuni / Alumni / Khusus (Soft Gold) -->
         <button type="button" id="cardPenghuni" onclick="selectSummaryFilter('penghuni')"
-          class="col-span-2 text-left p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 hover:border-amber-300 hover:bg-amber-50 transition cursor-pointer relative">
+          class="col-span-2 text-left p-3.5 rounded-2xl bg-amber-100/80 border-2 border-amber-400 hover:border-amber-500 hover:bg-amber-100 transition cursor-pointer relative">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Penghuni / Alumni / Khusus</div>
-              <div class="text-[10.5px] text-amber-700/80 mt-0.5">Unit khusus bebas iuran bulanan (Rp 0)</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-900">Penghuni / Alumni / Khusus</div>
+              <div class="text-[10.5px] text-amber-800/90 mt-0.5">Unit khusus bebas iuran bulanan (Rp 0)</div>
             </div>
             <div class="text-right shrink-0">
-              <div id="sumPenghuni" class="text-2xl font-extrabold text-amber-600 leading-none tabular-nums">0</div>
-              <div class="text-[9.5px] font-semibold text-amber-700 mt-1">Lihat daftar ▾</div>
+              <div id="sumPenghuni" class="text-2xl font-extrabold text-amber-700 leading-none tabular-nums">0</div>
+              <div class="text-[9.5px] font-semibold text-amber-800 mt-1">Lihat daftar ▾</div>
             </div>
           </div>
         </button>
@@ -478,8 +484,8 @@
 
       <!-- Print A4 Summary Report Button -->
       <button id="btnDownloadReport" type="button" onclick="downloadCurrentPeriodReport()"
-        class="w-full py-2.5 px-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
-        <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        class="w-full py-2.5 px-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] border border-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-xs">
+        <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
@@ -505,6 +511,7 @@
         </div>
       </div>
     </section>
+    </div> <!-- /PAGE: LAPORAN -->
 
     <!-- Footer -->
     <footer class="text-center pt-1 pb-4">
@@ -514,6 +521,30 @@
     </footer>
 
   </div>
+
+  <!-- Bottom Navigation Bar (Home & Laporan) -->
+  <nav id="bottomNavbar" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-4px_20px_-4px_rgba(15,23,42,0.06)]" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="max-w-md mx-auto px-4 py-2 grid grid-cols-2 gap-2">
+      <button id="navBtnHome" type="button" onclick="switchTab('home')"
+        class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-3 rounded-2xl bg-emerald-50 text-emerald-700 font-bold text-[10.5px] transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button id="navBtnLaporan" type="button" onclick="switchTab('laporan')"
+        class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-3 rounded-2xl text-slate-500 hover:bg-slate-50 font-semibold text-[10.5px] transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Laporan</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- =========================================================================
        PRINTABLE A4 REPORT CONTAINER (Visible during print or preview)
@@ -619,7 +650,7 @@
   </div>
 
   <!-- Toast Notification (replaces alert) -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
   </div>
 
   <script>
@@ -791,15 +822,36 @@
       }, 2600);
     }
 
-    function parseCSV(csvText) {
+    function switchTab(tab) {
+      const homePage = document.getElementById('pageHome');
+      const laporanPage = document.getElementById('pageLaporan');
+      const btnHome = document.getElementById('navBtnHome');
+      const btnLaporan = document.getElementById('navBtnLaporan');
+      if (!homePage || !laporanPage || !btnHome || !btnLaporan) return;
+
+      const isHome = tab === 'home';
+      homePage.classList.toggle('hidden', !isHome);
+      laporanPage.classList.toggle('hidden', isHome);
+
+      if (isHome) {
+        btnHome.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 px-3 rounded-2xl bg-emerald-50 text-emerald-700 font-bold text-[10.5px] transition cursor-pointer';
+        btnLaporan.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 px-3 rounded-2xl text-slate-500 hover:bg-slate-50 font-semibold text-[10.5px] transition cursor-pointer';
+      } else {
+        btnLaporan.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 px-3 rounded-2xl bg-emerald-50 text-emerald-700 font-bold text-[10.5px] transition cursor-pointer';
+        btnHome.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 px-3 rounded-2xl text-slate-500 hover:bg-slate-50 font-semibold text-[10.5px] transition cursor-pointer';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function parseCSV(text) {
       const rows = [];
       let row = [];
       let field = '';
       let inQuotes = false;
 
-      for (let i = 0; i < csvText.length; i++) {
-        const ch = csvText[i];
-        const next = csvText[i + 1];
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
 
         if (inQuotes) {
           if (ch === '"' && next === '"') {
@@ -1303,10 +1355,10 @@
         subtext.className = 'text-xs font-medium mt-1 text-amber-700';
 
         amountLabel.textContent = 'Keterangan Iuran';
-        amountValue.textContent = 'Rp 0 (Penghuni / Alumni / Khusus)';
+        amountValue.textContent = 'Rp 0';
         amountValue.className = 'text-xl font-extrabold text-amber-700 mt-0.5';
 
-        waBtn.className = 'w-full py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 shadow-sm';
+        waBtn.className = 'w-full py-3 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/30';
         waText.textContent = 'Hubungi Member via WA';
       } else if (isLunas) {
         if (headerBadge) {
@@ -1534,6 +1586,7 @@
 
     function inspectLatestPaidFromMarquee() {
       if (!latestPaidPlatForMarquee) return;
+      switchTab('home');
       const input = document.getElementById('searchInput');
       if (!input) return;
       input.value = latestPaidPlatForMarquee;
@@ -1649,6 +1702,7 @@
     }
 
     function quickSelectMember(plat) {
+      switchTab('home');
       const input = document.getElementById('searchInput');
       if (!input) return;
       input.value = plat;
@@ -1833,40 +1887,34 @@
         reportEl.classList.add('hidden');
         reportEl.style.display = '';
         reportEl.style.padding = '';
+        reportEl.style.width = '';
         if (btn) btn.disabled = false;
         if (btnText) btnText.textContent = `Unduh Laporan ${p.labelTitle}`;
         window.scrollTo(0, prevScrollY);
       };
 
-      if (window.html2pdf) {
+      if (typeof window.html2pdf === 'function') {
         setTimeout(() => {
           try {
             window.html2pdf()
               .set(opt)
               .from(contentEl)
-              .outputPdf('blob')
-              .then((pdfBlob) => {
-                const blobUrl = URL.createObjectURL(pdfBlob);
-                const link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = opt.filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+              .save()
+              .then(() => {
                 showToast('PDF berhasil diunduh!');
                 cleanup();
               })
               .catch(() => {
-                showToast('Gagal mengunduh PDF otomatis, membuka mode cetak...');
+                showToast('Membuka mode cetak...');
                 window.print();
                 cleanup();
               });
           } catch (err) {
-            showToast('Terjadi kendala saat membuat PDF.');
+            showToast('Membuka mode cetak...');
+            window.print();
             cleanup();
           }
-        }, 120);
+        }, 150);
       } else {
         window.print();
         cleanup();
