@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -14,7 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -43,9 +42,9 @@
   </script>
   <style>
     body {
-      background: #06110d;
-      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 55%);
-      color: #eef6f2;
+      background: #f4f7f6;
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+      color: #0f172a;
       min-height: 100vh;
       -webkit-tap-highlight-color: transparent;
       letter-spacing: -0.01em;
@@ -58,7 +57,7 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(52, 211, 153, 0.22);
+      background: rgba(15, 23, 42, 0.16);
       border-radius: 9999px;
     }
     .no-scrollbar::-webkit-scrollbar {
@@ -69,15 +68,13 @@
       scrollbar-width: none;
     }
     .card-surface {
-      background: rgba(11, 28, 22, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
     }
     .card-inner {
-      background: rgba(6, 17, 13, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
     @keyframes spin-slow {
       from { transform: rotate(0deg); }
@@ -171,44 +168,62 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
   <!-- Main Mobile-First Container (Hidden when printing) -->
-  <div id="appScreenWrapper" class="max-w-md mx-auto px-4 pt-6 pb-12 space-y-4">
+  <div id="appScreenWrapper" class="max-w-md mx-auto px-4 pt-1 pb-12 space-y-2.5">
 
     <!-- 1. HEADER -->
-    <header class="flex items-center justify-between gap-3 px-0.5">
+    <header class="sticky top-0 z-40 -mx-4 px-4 py-2.5 bg-[#f4f7f6]/90 backdrop-blur-md border-b border-slate-200/70 flex items-center justify-between gap-3 transition-all">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Car Icon Box -->
-        <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-emeraldAccent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
-            <circle cx="7" cy="17" r="2"/>
-            <path d="M9 17h6"/>
-            <circle cx="17" cy="17" r="2"/>
+        <!-- Logo Kabinet Progresif FOBA Jakarta -->
+        <div class="w-11 h-11 rounded-full bg-white border border-amber-500/40 flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Kabinet Progresif Mahasiswa Aceh Wisma FOBA Jakarta">
+            <defs>
+              <path id="fobaTopArc" d="M 32,100 A 68,68 0 1,1 168,100" />
+              <path id="fobaBottomArc" d="M 24,100 A 76,76 0 0,0 176,100" />
+            </defs>
+            <!-- Outer dark ring & gold border -->
+            <circle cx="100" cy="100" r="97" fill="#18130e" />
+            <circle cx="100" cy="100" r="91" fill="none" stroke="#e2a530" stroke-width="2.2" />
+            <!-- Inner cream circle -->
+            <circle cx="100" cy="100" r="61" fill="#faf7ef" />
+            <!-- Curved texts -->
+            <text fill="#e2a530" font-size="14.5" font-weight="800" font-family="Inter, serif" letter-spacing="1.8">
+              <textPath href="#fobaTopArc" startOffset="50%" text-anchor="middle">KABINET PROGRESIF</textPath>
+            </text>
+            <text fill="#ffffff" font-size="10.2" font-weight="700" font-family="Inter, sans-serif" letter-spacing="0.9">
+              <textPath href="#fobaBottomArc" startOffset="50%" text-anchor="middle">MAHASISWA ACEH WISMA FOBA JAKARTA</textPath>
+            </text>
+            <!-- Diamond accents -->
+            <polygon points="18,100 22,96 26,100 22,104" fill="#e2a530" />
+            <polygon points="174,100 178,96 182,100 178,104" fill="#e2a530" />
+            <!-- Three flames (red, gold, red) -->
+            <path d="M84 86 C70 81, 66 67, 74 56 C78 65, 86 68, 86 86 Z" fill="#b91c1c" />
+            <path d="M116 86 C130 81, 134 67, 126 56 C122 65, 114 68, 114 86 Z" fill="#b91c1c" />
+            <path d="M100 44 C106 58, 116 68, 111 86 L89 86 C84 68, 94 58, 100 44 Z" fill="#e2a530" />
+            <!-- Kupiah / Monument base -->
+            <path d="M77 88 C77 83, 123 83, 123 88 L121 97 C121 100, 126 118, 131 136 L69 136 C74 118, 79 100, 79 97 Z" fill="#18130e" />
+            <!-- Green band -->
+            <path d="M79 99 Q100 95 121 99 L121.5 104 Q100 100 78.5 104 Z" fill="#0f7a4a" />
+            <!-- Rencong silhouette -->
+            <path d="M100 50 L102.5 96 C103 102, 99 108, 95 113 L105 116 L104 119 L90 116 C89 113, 94 106, 98 100 Z" fill="#faf7ef" />
+            <!-- Lower motif band -->
+            <path d="M71 129 Q100 123 129 129 L131 135 Q100 129 69 135 Z" fill="#e2a530" />
+            <circle cx="100" cy="134" r="4.5" fill="#d49523" />
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-[18px] font-bold tracking-tight text-white leading-tight truncate">ePortal Parkir FOBA</h1>
-          <div class="flex items-center gap-1.5 mt-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent-400 inline-block"></span>
-            <span id="headerUnitCount" class="text-[11.5px] font-medium text-emerald-100/60">Memuat data...</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight truncate leading-tight">ePortal Parkir FOBA</h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <p id="headerUnitCount" class="text-[11px] font-medium text-slate-500 truncate">Memuat data...</p>
           </div>
         </div>
       </div>
-      <!-- Update Button & Realtime Clock -->
+      <!-- Realtime Clock -->
       <div class="flex flex-col items-end shrink-0">
-        <button id="btnManualSync" type="button" onclick="syncDatabase(true)"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] active:scale-95 border border-white/10 text-[11.5px] font-semibold text-white transition cursor-pointer shrink-0">
-          <svg id="syncIcon" class="w-3.5 h-3.5 text-emeraldAccent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-            <path d="M3 3v5h5"/>
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-            <path d="M16 16h5v5"/>
-          </svg>
-          <span>Update</span>
-        </button>
-        <div id="realtimeClock" class="text-[9.5px] font-medium text-emerald-100/50 mt-1.5 tracking-tight tabular-nums text-right leading-none">
+        <div id="realtimeClock" class="text-[10px] font-semibold text-slate-500 tracking-tight tabular-nums text-right leading-none bg-white px-2.5 py-1.5 rounded-xl border border-slate-200/80 shadow-sm">
           Memuat waktu...
         </div>
       </div>
@@ -216,12 +231,12 @@
 
     <!-- Running Marquee Pop-up: Inputan Masuk Terbaru (Kanan ke Kiri) -->
     <button id="latestPaidMarqueeBar" type="button" onclick="inspectLatestPaidFromMarquee()"
-      class="hidden w-full flex items-center gap-2.5 px-3 py-2 rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/20 text-xs text-emerald-100 overflow-hidden cursor-pointer hover:bg-emerald-500/[0.12] transition">
-      <span class="px-2 py-0.5 rounded-lg bg-emeraldAccent-500 text-forest-950 text-[9px] font-extrabold uppercase tracking-wider shrink-0">
+      class="hidden w-full flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 overflow-hidden cursor-pointer hover:bg-emerald-100/70 transition shadow-sm">
+      <span class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[9px] font-extrabold uppercase tracking-wider shrink-0">
         Baru Masuk
       </span>
       <div class="marquee-wrapper flex-1 overflow-hidden text-left">
-        <span id="latestPaidMarqueeText" class="marquee-track font-semibold text-emerald-100">
+        <span id="latestPaidMarqueeText" class="marquee-track font-semibold text-emerald-900">
           Menunggu inputan pembayaran terbaru...
         </span>
       </div>
@@ -230,39 +245,36 @@
     <!-- 2. SEARCH PANEL -->
     <section class="card-surface rounded-3xl p-4 sm:p-5 space-y-3.5">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase text-emerald-100/70">
-          <svg class="w-3.5 h-3.5 text-emeraldAccent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-extrabold tracking-wider uppercase text-emerald-800 shadow-xs">
+          <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <span>Cek Plat / Nama</span>
         </div>
-        <span id="searchPeriodBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-[10.5px] font-semibold text-emerald-300">
-          Des 2026
-        </span>
       </div>
 
       <!-- Search Input -->
       <div class="relative flex items-center">
-        <svg class="w-4 h-4 text-emerald-100/40 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
         <input id="searchInput" type="text" autocomplete="off"
           placeholder="B1234ABC / B-1234-ABC / b 1234 abc / NAMA"
-          class="w-full pl-10 pr-10 py-3 rounded-2xl bg-black/25 border border-white/10 focus:border-emeraldAccent-400/60 focus:ring-2 focus:ring-emeraldAccent-500/15 outline-none text-sm font-semibold text-white placeholder:text-[10px] placeholder:tracking-tight placeholder:text-white/30 placeholder:font-normal uppercase transition" />
+          class="w-full px-10 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none text-sm font-bold text-slate-900 text-center placeholder:text-[10px] placeholder:tracking-tight placeholder:text-slate-400 placeholder:font-normal placeholder:text-center uppercase transition" />
         <button id="btnClearSearch" type="button" onclick="clearSearch()" aria-label="Hapus pencarian"
-          class="hidden absolute right-2.5 w-7 h-7 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-white/80 transition cursor-pointer">
+          class="hidden absolute right-2.5 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
           </svg>
         </button>
       </div>
-      <p class="text-[10px] text-white/40 -mt-1 px-1 leading-tight">
-        Format bebas: <span class="text-emerald-200/75 font-medium">B 1234 ABC</span>, <span class="text-emerald-200/75 font-medium">B1234ABC</span>, <span class="text-emerald-200/75 font-medium">B-1234-ABC</span>, <span class="text-emerald-200/75 font-medium">B.1234.ABC</span>, <span class="text-emerald-200/75 font-medium">b 1234 abc</span>
+      <p class="text-[10px] text-slate-500 -mt-1 px-1 leading-tight text-center">
+        Format bebas: <span class="text-slate-700 font-semibold">B 1234 ABC</span>, <span class="text-slate-700 font-semibold">B1234ABC</span>, <span class="text-slate-700 font-semibold">B-1234-ABC</span>, <span class="text-slate-700 font-semibold">b 1234 abc</span>
       </p>
 
       <!-- Primary CTA Button -->
       <button type="button" onclick="handleSearch()"
-        class="w-full py-3 rounded-2xl bg-emeraldAccent-500 hover:bg-emerald-400 active:scale-[0.99] text-forest-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 transition cursor-pointer">
+        class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition cursor-pointer">
         <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
           <path d="m9 12 2 2 4-4"/>
@@ -272,172 +284,193 @@
     </section>
 
     <!-- 3. MEMBER DETAIL VIEW (Hidden until matched) -->
-    <div id="memberDetailContainer" class="hidden space-y-3.5 fade-in-up">
-      <!-- Member Info Card -->
-      <section class="card-surface rounded-2xl p-4 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-300">
-            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 6 9 17l-5-5"/>
-            </svg>
-            TERDAFTAR
-          </span>
-          <span id="detailRoleLabel" class="text-[11px] font-bold tracking-wider uppercase text-emerald-300/80">Member Parkir</span>
-        </div>
+    <div id="memberDetailContainer" class="hidden space-y-3 fade-in-up">
+      <!-- Unified Minimalist Member Card + Collapsible Billing Section -->
+      <section class="relative overflow-hidden card-surface rounded-3xl p-4 sm:p-5 space-y-3.5 border border-emerald-200/80 uppercase">
+        <!-- Decorative Top Accent -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-emerald-600 to-teal-500"></div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="card-inner rounded-xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300/65">Plat Nomor</div>
-            <div id="detailPlat" class="text-base font-bold text-white mt-0.5">-</div>
+        <!-- Top Badges Row -->
+        <div class="relative flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-extrabold tracking-wider text-emerald-700 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              TERDAFTAR
+            </span>
+            <span id="detailRoleLabel" class="text-[9.5px] font-bold tracking-wider uppercase text-slate-500 truncate">Member Parkir</span>
           </div>
-          <div class="card-inner rounded-xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300/65">Jenis / Merk</div>
-            <div id="detailJenis" class="text-base font-bold text-white mt-0.5 truncate">-</div>
-          </div>
-          <div class="card-inner rounded-xl p-3 col-span-2">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300/65">Nama Pemilik</div>
-            <div id="detailNama" class="text-lg font-bold text-white mt-0.5">-</div>
-          </div>
-          <div class="card-inner rounded-xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300/65">Warna Mobil</div>
-            <div id="detailWarna" class="text-sm font-bold text-white mt-0.5">-</div>
-          </div>
-          <div class="card-inner rounded-xl p-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300/65">No. HP</div>
-            <div id="detailHp" class="text-sm font-bold text-white mt-0.5">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Billing Status Card -->
-      <section class="card-surface rounded-2xl p-4 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-300/85">Status Tagihan</span>
-          <span id="detailStatusBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide">
+          <span id="detailHeaderStatusBadge" class="px-2.5 py-0.5 rounded-full text-[9.5px] font-extrabold uppercase tracking-wider shrink-0">
             LUNAS
           </span>
         </div>
 
-        <div>
-          <h2 id="detailStatusHeadline" class="text-xl font-extrabold text-white tracking-tight">LUNAS — DESEMBER 2026</h2>
-          <p id="detailStatusSubtext" class="text-xs font-medium mt-1 text-emerald-300/90">
-            Tunggakan: 0 Bulan (Rp 0) • Tarif Rp 400.000/bln
-          </p>
-        </div>
-
-        <!-- Amount Box -->
-        <div class="card-inner rounded-xl p-3.5">
-          <div id="detailAmountLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-300/65">Jumlah Bayar</div>
-          <div id="detailAmountValue" class="text-2xl font-extrabold text-emeraldAccent-400 mt-0.5">Rp 400.000</div>
-        </div>
-
-        <!-- Payment Recap Grid (Okt 2026 - Des 2027) -->
-        <div class="card-inner rounded-xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span id="rekapGridTitle" class="text-[10px] font-bold tracking-wider uppercase text-emerald-200/80">Rekap Bayar (Okt 2026 – Des 2027)</span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400/90">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-              Read-only
-            </span>
+        <!-- Compact Owner Name & Plate Row -->
+        <div class="relative flex items-center justify-between gap-3 pt-1">
+          <div class="min-w-0 flex-1">
+            <div class="text-[9.5px] font-bold uppercase tracking-widest text-slate-400">Nama Pemilik</div>
+            <div id="detailNama" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-0.5 leading-tight break-words">-</div>
           </div>
-          <div id="rekapMonthsGrid" class="grid grid-cols-4 gap-2">
-            <!-- Populated dynamically via JS -->
+          <div class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 shadow-sm shrink-0 text-center">
+            <div class="text-[8.5px] font-bold uppercase tracking-widest text-slate-400 leading-none">Plat Nomor</div>
+            <div id="detailPlat" class="text-base sm:text-lg font-extrabold text-white tracking-wider mt-1 leading-none">-</div>
           </div>
-          <p id="detailSpecialNote" class="hidden text-[11px] font-medium text-emerald-200 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-2.5 py-2 mt-2"></p>
         </div>
 
-        <!-- WhatsApp Action Button -->
-        <a id="btnWhatsAppAction" href="#" target="_blank" rel="noopener noreferrer"
-          class="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-lg">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        <!-- Compact Vehicle Info & Phone Grid -->
+        <div class="relative grid grid-cols-2 gap-2">
+          <div class="card-inner rounded-xl px-3 py-2.5 text-center">
+            <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Jenis / Merk</div>
+            <div id="detailJenis" class="text-sm font-extrabold text-slate-800 mt-0.5 leading-snug break-words">-</div>
+          </div>
+          <div class="card-inner rounded-xl px-3 py-2.5 text-center">
+            <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Warna</div>
+            <div id="detailWarna" class="text-sm font-extrabold text-slate-800 mt-0.5 leading-snug break-words">-</div>
+          </div>
+          <div class="col-span-2 card-inner rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400 shrink-0">No. HP</div>
+            <a id="detailHpLink" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-extrabold text-slate-900 hover:text-emerald-700 no-underline tracking-wider tabular-nums break-all text-right transition cursor-pointer">
+              <span id="detailHp">-</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Button to Toggle Billing Status inside Member Card -->
+        <button id="btnToggleTagihan" type="button" onclick="toggleTagihanSection()"
+          class="relative w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] border border-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
           </svg>
-          <span id="btnWhatsAppText">Kirim Konfirmasi Lunas WA</span>
-        </a>
+          <span id="btnToggleTagihanText">Cek Tagihan</span>
+          <svg id="btnToggleTagihanChevron" class="w-3.5 h-3.5 text-emerald-700 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <!-- Merged Collapsible Billing Status Section -->
+        <div id="billingSection" class="hidden pt-3 border-t border-slate-100 space-y-3">
+          <div>
+            <h2 id="detailStatusHeadline" class="text-xl font-extrabold text-slate-900 tracking-tight leading-snug">LUNAS — DESEMBER 2026</h2>
+            <p id="detailStatusSubtext" class="text-xs font-medium mt-1 text-emerald-700">
+              Tunggakan: 0 Bulan (Rp 0) • Tarif Rp 400.000/bln
+            </p>
+          </div>
+
+          <!-- Amount Box -->
+          <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <div id="detailAmountLabel" class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Jumlah Bayar</div>
+              <div id="detailAmountValue" class="text-2xl font-extrabold text-emerald-600 mt-1 tracking-tight tabular-nums">Rp 400.000</div>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shrink-0 shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Payment Recap Grid (Okt 2026 - Des 2027) -->
+          <div class="rounded-2xl p-3.5 bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="rekapGridTitle" class="text-[10px] font-bold tracking-wider uppercase text-slate-600">Rekap Bayar (Okt 2026 – Des 2027)</span>
+            </div>
+            <div id="rekapMonthsGrid" class="grid grid-cols-4 gap-2">
+              <!-- Populated dynamically via JS -->
+            </div>
+            <p id="detailSpecialNote" class="hidden text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 mt-2"></p>
+          </div>
+
+          <!-- WhatsApp Action Button -->
+          <a id="btnWhatsAppAction" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span id="btnWhatsAppText">Kirim Konfirmasi Lunas WA</span>
+          </a>
+        </div>
       </section>
     </div>
 
     <!-- Not Found Alert -->
-    <div id="notFoundCard" class="hidden card-surface rounded-2xl p-4 border-red-500/40 bg-red-950/20 text-center space-y-2.5 fade-in-up">
-      <div class="w-11 h-11 rounded-full bg-red-500/15 border border-red-500/35 flex items-center justify-center mx-auto text-red-400 animate-alert-ring">
+    <div id="notFoundCard" class="hidden card-surface rounded-3xl p-5 border-red-200 bg-red-50/60 text-center space-y-2.5 fade-in-up">
+      <div class="w-11 h-11 rounded-full bg-red-100 border border-red-200 flex items-center justify-center mx-auto text-red-600 animate-alert-ring">
         <svg class="w-5.5 h-5.5 animate-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 9v4"/><path d="M12 17h.01"/>
           <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
         </svg>
       </div>
       <div class="space-y-1">
-        <div class="text-[10px] font-bold tracking-widest uppercase text-red-300/85">Status Keanggotaan</div>
-        <h3 class="text-sm font-extrabold uppercase tracking-wide text-red-400">BUKAN MEMBER / PLAT TIDAK TERDAFTAR</h3>
+        <div class="text-[10px] font-bold tracking-widest uppercase text-red-500">Status Keanggotaan</div>
+        <h3 class="text-sm font-extrabold uppercase tracking-wide text-red-700">BUKAN MEMBER / PLAT TIDAK TERDAFTAR</h3>
       </div>
-      <p id="notFoundText" class="text-xs text-emerald-100/70">Tidak ada member parkir yang cocok dengan pencarian Anda.</p>
+      <p id="notFoundText" class="text-xs text-slate-600">Tidak ada member parkir yang cocok dengan pencarian Anda.</p>
     </div>
 
     <!-- 4. SUMMARY PANEL — BULAN BERJALAN -->
     <section class="card-surface rounded-3xl p-4 sm:p-5 space-y-4">
       <div>
-        <h2 id="summaryHeadingTitle" class="text-[16px] font-bold text-white tracking-tight">Ringkasan — DESEMBER 2026</h2>
-        <p class="text-[11.5px] text-white/50 mt-0.5">Ketuk kartu untuk melihat daftar unit.</p>
+        <h2 id="summaryHeadingTitle" class="text-[16px] font-extrabold text-slate-900 tracking-tight">Ringkasan — DESEMBER 2026</h2>
+        <p class="text-[11.5px] text-slate-500 mt-0.5">Ketuk kartu untuk melihat daftar unit.</p>
       </div>
 
       <!-- 2x2 Summary Cards -->
       <div class="grid grid-cols-2 gap-2.5">
         <!-- Total Unit -->
         <button type="button" id="cardTotal" onclick="selectSummaryFilter('all')"
-          class="text-left p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05] transition cursor-pointer relative">
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-white/50">Total Unit</div>
-          <div id="sumTotalUnit" class="text-2xl font-bold text-white mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-slate-100/70 transition cursor-pointer relative">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Unit</div>
+          <div id="sumTotalUnit" class="text-2xl font-extrabold text-slate-900 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-white/45">Terdaftar aktif</span>
-            <span class="text-[9px] text-white/30">▾</span>
+            <span class="text-[10.5px] text-slate-500">Terdaftar aktif</span>
+            <span class="text-[9px] text-slate-400">▾</span>
           </div>
         </button>
 
         <!-- Lunas Bulan Berjalan -->
         <button type="button" id="cardLunas" onclick="selectSummaryFilter('lunas')"
-          class="text-left p-3.5 rounded-2xl bg-emerald-500/[0.05] border border-emerald-400/20 hover:border-emerald-400/40 hover:bg-emerald-500/[0.08] transition cursor-pointer relative">
-          <div id="cardLunasLabel" class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300/80">Lunas Des 2026</div>
-          <div id="sumLunas" class="text-2xl font-bold text-emeraldAccent-400 mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 hover:border-emerald-300 hover:bg-emerald-50 transition cursor-pointer relative">
+          <div id="cardLunasLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Lunas Des 2026</div>
+          <div id="sumLunas" class="text-2xl font-extrabold text-emerald-600 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-white/45">Sudah bayar</span>
-            <span class="text-[9px] text-emerald-300/40">▾</span>
+            <span class="text-[10.5px] text-emerald-700/70">Sudah bayar</span>
+            <span class="text-[9px] text-emerald-500">▾</span>
           </div>
         </button>
 
         <!-- Menunggak Bulan Berjalan -->
         <button type="button" id="cardMenunggak" onclick="selectSummaryFilter('menunggak')"
-          class="text-left p-3.5 rounded-2xl bg-red-500/[0.06] border border-red-400/35 hover:border-red-400/60 hover:bg-red-500/[0.1] transition cursor-pointer relative">
-          <div id="cardMenunggakLabel" class="text-[10px] font-semibold uppercase tracking-wider text-red-300">Menunggak Des 2026</div>
-          <div id="sumMenunggak" class="text-2xl font-bold text-red-400 mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-red-50/80 border border-red-200 hover:border-red-300 hover:bg-red-50 transition cursor-pointer relative">
+          <div id="cardMenunggakLabel" class="text-[10px] font-bold uppercase tracking-wider text-red-700">Menunggak Des 2026</div>
+          <div id="sumMenunggak" class="text-2xl font-extrabold text-red-600 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-white/45">Perlu tindak lanjut</span>
-            <span class="text-[9px] text-red-300/50">▾</span>
+            <span class="text-[10.5px] text-red-700/70">Perlu tindak lanjut</span>
+            <span class="text-[9px] text-red-500">▾</span>
           </div>
         </button>
 
         <!-- Total Masuk Bulan Berjalan -->
         <button type="button" id="cardMasuk" onclick="selectSummaryFilter('lunas')"
-          class="text-left p-3.5 rounded-2xl bg-emerald-500/[0.05] border border-emerald-400/20 hover:border-emerald-400/40 hover:bg-emerald-500/[0.08] transition cursor-pointer relative">
-          <div id="cardMasukLabel" class="text-[10px] font-semibold uppercase tracking-wider text-emerald-300/80">Total Masuk Des 2026</div>
-          <div id="sumTotalMasuk" class="text-[16.5px] sm:text-[17.5px] font-bold text-emeraldAccent-400 mt-2 leading-none truncate tabular-nums">Rp 0</div>
+          class="text-left p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 hover:border-emerald-300 hover:bg-emerald-50 transition cursor-pointer relative">
+          <div id="cardMasukLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Total Masuk Des 2026</div>
+          <div id="sumTotalMasuk" class="text-[16.5px] sm:text-[17.5px] font-extrabold text-emerald-600 mt-2 leading-none truncate tabular-nums">Rp 0</div>
           <div class="flex items-center justify-between mt-2.5">
-            <span class="text-[10.5px] text-white/45">Kas bulan ini</span>
-            <span class="text-[9px] text-emerald-300/40">▾</span>
+            <span class="text-[10px] text-emerald-700/70">Kas bulan ini</span>
+            <span class="text-[9px] text-emerald-500">▾</span>
           </div>
         </button>
 
-        <!-- Penghuni / Alumni / Khusus (Premium Gold) -->
+        <!-- Penghuni / Alumni / Khusus (Soft Gold) -->
         <button type="button" id="cardPenghuni" onclick="selectSummaryFilter('penghuni')"
-          class="col-span-2 text-left p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-400/10 to-amber-500/15 border border-amber-300/40 hover:border-amber-300/70 transition cursor-pointer relative">
+          class="col-span-2 text-left p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 hover:border-amber-300 hover:bg-amber-50 transition cursor-pointer relative">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Penghuni / Alumni / Khusus</div>
-              <div class="text-[10.5px] text-amber-100/65 mt-0.5">Unit khusus bebas iuran bulanan (Rp 0)</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Penghuni / Alumni / Khusus</div>
+              <div class="text-[10.5px] text-amber-700/80 mt-0.5">Unit khusus bebas iuran bulanan (Rp 0)</div>
             </div>
             <div class="text-right shrink-0">
-              <div id="sumPenghuni" class="text-2xl font-bold text-amber-300 leading-none tabular-nums">0</div>
-              <div class="text-[9.5px] font-medium text-amber-200/70 mt-1">Lihat daftar ▾</div>
+              <div id="sumPenghuni" class="text-2xl font-extrabold text-amber-600 leading-none tabular-nums">0</div>
+              <div class="text-[9.5px] font-semibold text-amber-700 mt-1">Lihat daftar ▾</div>
             </div>
           </div>
         </button>
@@ -445,8 +478,8 @@
 
       <!-- Print A4 Summary Report Button -->
       <button id="btnDownloadReport" type="button" onclick="downloadCurrentPeriodReport()"
-        class="w-full py-2.5 px-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] active:scale-[0.99] border border-white/10 text-emerald-200 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
-        <svg class="w-4 h-4 text-emeraldAccent-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        class="w-full py-2.5 px-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
@@ -455,14 +488,14 @@
       </button>
 
       <!-- Filtered Member List Drawer -->
-      <div id="summaryListWrapper" class="pt-3 space-y-2.5 border-t border-white/[0.08]">
+      <div id="summaryListWrapper" class="pt-3 space-y-2.5 border-t border-slate-100">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-semibold text-white truncate">
+          <div class="text-xs font-bold text-slate-900 truncate">
             <span id="listTitleText">Menunggak Desember 2026</span>
-            <span id="listCountBadge" class="text-emeraldAccent-400 font-semibold ml-1">(0 unit)</span>
+            <span id="listCountBadge" class="text-emerald-600 font-bold ml-1">(0 unit)</span>
           </div>
           <button type="button" onclick="closeSummaryList()"
-            class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-[10.5px] font-medium text-white/80 cursor-pointer shrink-0">
+            class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[10.5px] font-semibold text-slate-600 cursor-pointer shrink-0">
             Tutup ×
           </button>
         </div>
@@ -475,7 +508,7 @@
 
     <!-- Footer -->
     <footer class="text-center pt-1 pb-4">
-      <p class="text-[10.5px] font-medium text-white/30">
+      <p class="text-[10.5px] font-medium text-slate-400">
         Data Member Parkir FOBA - Pengurus 2027-2029
       </p>
     </footer>
@@ -586,7 +619,7 @@
   </div>
 
   <!-- Toast Notification (replaces alert) -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-forest-750 border border-emerald-500/40 text-xs font-semibold text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
   </div>
 
   <script>
@@ -737,7 +770,6 @@
         const el = document.getElementById(id);
         if (el) el.textContent = txt;
       };
-      setTxt('searchPeriodBadge', p.labelShort);
       setTxt('summaryHeadingTitle', `Ringkasan — ${p.labelUpper}`);
       setTxt('cardLunasLabel', `Lunas ${p.labelShort}`);
       setTxt('cardMenunggakLabel', `Menunggak ${p.labelShort}`);
@@ -936,11 +968,14 @@
           if (m.key === activePeriod.key && cellInfo.isPeriodeLalu) isPeriodeLaluDes = true;
         });
 
-        // Count arrears up to current active month
+        // Count arrears up to current active month (bulan berjalan baru dianggap menunggak jika lewat tanggal 5)
         let tunggakanBulan = 0;
+        const todayDate = new Date().getDate();
         if (!isPenghuniFoba) {
           RECAP_MONTHS.forEach(m => {
-            if (isMonthOnOrBeforeCurrent(m.key)) {
+            const isPastMonth = m.key < activePeriod.key;
+            const isCurrentMonthOverdue = (m.key === activePeriod.key) && (todayDate > 5);
+            if (isPastMonth || isCurrentMonthOverdue) {
               const meta = paymentMeta[m.key];
               const isNA = meta && meta.isNotApplicable;
               if (!payments[m.key] && !isNA) {
@@ -1065,8 +1100,6 @@
     }
 
     async function syncDatabase(isManual = false) {
-      const icon = document.getElementById('syncIcon');
-      if (icon) icon.classList.add('animate-spin-sync');
       remainingSeconds = SYNC_INTERVAL_SECONDS;
 
       try {
@@ -1126,8 +1159,6 @@
           refreshAllViews();
         }
         if (isManual) showToast('Gagal memuat data terbaru, menampilkan data tersimpan.');
-      } finally {
-        if (icon) icon.classList.remove('animate-spin-sync');
       }
     }
 
@@ -1203,18 +1234,44 @@
       input.focus();
     }
 
+    function toggleTagihanSection(forceState = null) {
+      const section = document.getElementById('billingSection');
+      const btnText = document.getElementById('btnToggleTagihanText');
+      const chevron = document.getElementById('btnToggleTagihanChevron');
+      if (!section) return;
+
+      const isCurrentlyHidden = section.classList.contains('hidden');
+      const shouldShow = forceState !== null ? forceState : isCurrentlyHidden;
+
+      section.classList.toggle('hidden', !shouldShow);
+      if (btnText) btnText.textContent = shouldShow ? 'Tutup Tagihan' : 'Cek Tagihan';
+      if (chevron) chevron.classList.toggle('rotate-180', shouldShow);
+    }
+
     function renderMemberDetail(m) {
       const activePeriod = getCurrentPeriod();
+      toggleTagihanSection(false);
       document.getElementById('detailPlat').textContent = m.plat || '-';
       document.getElementById('detailJenis').textContent = m.jenis || '-';
       document.getElementById('detailNama').textContent = m.nama || '-';
       document.getElementById('detailWarna').textContent = m.warna || '-';
       document.getElementById('detailHp').textContent = m.hp || '-';
+      const hpLinkEl = document.getElementById('detailHpLink');
+      const waPhoneDirect = formatWhatsAppPhone(m.hp);
+      if (hpLinkEl) {
+        if (waPhoneDirect) {
+          hpLinkEl.href = `https://wa.me/${waPhoneDirect}`;
+          hpLinkEl.classList.remove('pointer-events-none');
+        } else {
+          hpLinkEl.href = '#';
+          hpLinkEl.classList.add('pointer-events-none');
+        }
+      }
 
       const isPenghuni = Boolean(m.isPenghuniFoba || m.status === 'PENGHUNI');
       const isLunas = m.status === 'LUNAS' || isPenghuni;
       const roleLabel = document.getElementById('detailRoleLabel');
-      const badge = document.getElementById('detailStatusBadge');
+      const headerBadge = document.getElementById('detailHeaderStatusBadge');
       const headline = document.getElementById('detailStatusHeadline');
       const subtext = document.getElementById('detailStatusSubtext');
       const amountLabel = document.getElementById('detailAmountLabel');
@@ -1224,63 +1281,99 @@
 
       if (roleLabel) {
         if (isPenghuni) {
-          roleLabel.textContent = 'Unit Penghuni / Alumni / Khusus';
-          roleLabel.className = 'text-[11px] font-bold tracking-wider uppercase text-amber-300';
+          roleLabel.textContent = '';
+          roleLabel.className = 'hidden';
         } else if (m.tarif !== DEFAULT_TARIF) {
           roleLabel.textContent = `Tarif Khusus (${formatRupiah(m.tarif)}/bln)`;
-          roleLabel.className = 'text-[11px] font-bold tracking-wider uppercase text-amber-300';
+          roleLabel.className = 'text-[9.5px] font-bold tracking-wider uppercase text-amber-700';
         } else {
           roleLabel.textContent = 'Member Parkir';
-          roleLabel.className = 'text-[11px] font-bold tracking-wider uppercase text-emerald-300/80';
+          roleLabel.className = 'text-[9.5px] font-bold tracking-wider uppercase text-slate-500';
         }
       }
 
       if (isPenghuni) {
-        badge.textContent = 'PENGHUNI / ALUMNI / KHUSUS';
-        badge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-amber-950 border border-yellow-200/70 shadow-md shadow-amber-500/25';
-        headline.textContent = 'UNIT PENGHUNI / ALUMNI / KHUSUS';
+        if (headerBadge) {
+          headerBadge.textContent = 'PENGHUNI / ALUMNI / KHUSUS';
+          headerBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-amber-100 text-amber-900 border border-amber-300';
+        }
+        headline.textContent = '';
+        headline.classList.add('hidden');
         subtext.textContent = 'Status Khusus • Bebas Iuran Bulanan (Rp 0/bln)';
-        subtext.className = 'text-xs font-medium mt-1 text-amber-300';
+        subtext.className = 'text-xs font-medium mt-1 text-amber-700';
 
         amountLabel.textContent = 'Keterangan Iuran';
         amountValue.textContent = 'Rp 0 (Penghuni / Alumni / Khusus)';
-        amountValue.className = 'text-2xl font-extrabold text-amber-300 mt-0.5';
+        amountValue.className = 'text-xl font-extrabold text-amber-700 mt-0.5';
 
-        waBtn.className = 'w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-lg bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-amber-950 shadow-amber-500/25';
+        waBtn.className = 'w-full py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 shadow-sm';
         waText.textContent = 'Hubungi Member via WA';
       } else if (isLunas) {
-        badge.textContent = 'LUNAS';
-        badge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-emerald-500/15 text-emeraldAccent-400 border border-emerald-500/40';
+        if (headerBadge) {
+          headerBadge.textContent = 'LUNAS';
+          headerBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-300';
+        }
+        headline.classList.remove('hidden');
         headline.textContent = `LUNAS — ${activePeriod.labelUpper}`;
         subtext.textContent = `Tunggakan: 0 Bulan (Rp 0) • Tarif ${formatRupiah(m.tarif)}/bln`;
-        subtext.className = 'text-xs font-medium mt-1 text-emerald-300/90';
+        subtext.className = 'text-xs font-medium mt-1 text-emerald-700';
 
         amountLabel.textContent = 'Jumlah Bayar';
         amountValue.textContent = formatRupiah(m.tarif);
-        amountValue.className = 'text-2xl font-extrabold text-emeraldAccent-400 mt-0.5';
+        amountValue.className = 'text-2xl font-extrabold text-emerald-600 mt-0.5';
 
-        waBtn.className = 'w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-lg bg-emeraldAccent-500 hover:bg-emerald-400 text-forest-950 shadow-emerald-600/25';
+        waBtn.className = 'w-full py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20';
         waText.textContent = 'Kirim Konfirmasi Lunas WA';
       } else {
         const totalArrears = m.tunggakanBulan * m.tarif;
-        badge.textContent = 'MENUNGGAK';
-        badge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-red-500/15 text-red-400 border border-red-500/40';
+        if (headerBadge) {
+          headerBadge.textContent = 'MENUNGGAK';
+          headerBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-red-100 text-red-700 border border-red-300';
+        }
+        headline.classList.remove('hidden');
         headline.textContent = `MENUNGGAK — ${m.tunggakanBulan} BULAN`;
         subtext.textContent = `Total Tunggakan: ${formatRupiah(totalArrears)} • Tarif ${formatRupiah(m.tarif)}/bln`;
-        subtext.className = 'text-xs font-medium mt-1 text-red-300';
+        subtext.className = 'text-xs font-medium mt-1 text-red-600';
 
         amountLabel.textContent = 'Total Tagihan';
         amountValue.textContent = formatRupiah(totalArrears);
-        amountValue.className = 'text-2xl font-extrabold text-red-400 mt-0.5';
+        amountValue.className = 'text-2xl font-extrabold text-red-600 mt-0.5';
 
-        waBtn.className = 'w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-lg bg-red-500 hover:bg-red-400 text-white shadow-red-600/25';
+        waBtn.className = 'w-full py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20';
         waText.textContent = 'Kirim Pengingat Tagihan WA';
       }
 
       // Render 15-month grid
       const grid = document.getElementById('rekapMonthsGrid');
       if (grid) {
-        grid.innerHTML = RECAP_MONTHS.map(item => {
+        const now = new Date();
+        let nextMonthKey = null;
+        if (now.getDate() >= 28) {
+          let ny = activePeriod.year;
+          let nm = activePeriod.month + 1;
+          if (nm > 12) {
+            nm = 1;
+            ny += 1;
+          }
+          nextMonthKey = `${ny}-${String(nm).padStart(2, '0')}`;
+        }
+
+        const visibleMonths = RECAP_MONTHS.filter(item => {
+          const meta = m.paymentMeta && m.paymentMeta[item.key];
+          const isPaid = Boolean(m.payments && m.payments[item.key]);
+          const isPenghuniCell = Boolean(meta && meta.isPenghuniFoba) || isPenghuni;
+          const isNotApplicable = Boolean(meta && meta.isNotApplicable);
+          const isCurrentOrPast = item.key <= activePeriod.key;
+          const isUnlockedNextMonth = nextMonthKey && item.key === nextMonthKey;
+
+          // Tampilkan jika sudah LUNAS, atau masuk periode berjalan/lalu (tertunggak/khusus), atau bulan berikutnya mulai tanggal 28
+          if (isPaid && !isPenghuniCell) return true;
+          if (isCurrentOrPast && !isNotApplicable) return true;
+          if (isUnlockedNextMonth && !isNotApplicable) return true;
+          return false;
+        });
+
+        grid.innerHTML = visibleMonths.map(item => {
           const meta = m.paymentMeta && m.paymentMeta[item.key];
           const isPaid = Boolean(m.payments && m.payments[item.key]);
           const isPenghuniCell = Boolean(meta && meta.isPenghuniFoba) || isPenghuni;
@@ -1290,37 +1383,46 @@
 
           if (isPenghuniCell) {
             return `
-              <div class="p-2 rounded-xl bg-amber-500/15 border ${isActiveMonth ? 'border-amber-300 ring-1 ring-amber-300/40' : 'border-amber-400/50'} text-center">
-                <div class="text-[11px] font-bold text-white">${item.label}</div>
-                <div class="text-[8.5px] font-extrabold text-amber-300 uppercase mt-0.5">KHUSUS</div>
+              <div class="p-2 rounded-xl bg-amber-50 border ${isActiveMonth ? 'border-amber-400 ring-1 ring-amber-300' : 'border-amber-200'} text-center">
+                <div class="text-[11px] font-bold text-amber-900">${item.label}</div>
+                <div class="text-[8.5px] font-extrabold text-amber-700 uppercase mt-0.5">KHUSUS</div>
               </div>
             `;
           } else if (isNotApplicable) {
             return `
-              <div class="p-2 rounded-xl bg-forest-900/60 border border-forest-700/60 text-center opacity-50">
-                <div class="text-[11px] font-bold text-emerald-100/50">${item.label}</div>
-                <div class="text-[9px] font-semibold text-emerald-100/40 uppercase mt-0.5">-</div>
+              <div class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-center opacity-60">
+                <div class="text-[11px] font-bold text-slate-500">${item.label}</div>
+                <div class="text-[9px] font-semibold text-slate-400 uppercase mt-0.5">-</div>
               </div>
             `;
           } else if (isPaid) {
             return `
-              <div class="p-2 rounded-xl bg-emerald-500/15 border ${isActiveMonth ? 'border-emeraldAccent-400 ring-1 ring-emeraldAccent-400/40' : 'border-emerald-500/40'} text-center">
-                <div class="text-[11px] font-bold text-white">${item.label}</div>
-                <div class="text-[9px] font-extrabold text-emeraldAccent-400 uppercase mt-0.5">LUNAS</div>
+              <div class="p-2 rounded-xl bg-emerald-50 border ${isActiveMonth ? 'border-emerald-500 ring-1 ring-emerald-300' : 'border-emerald-200'} text-center">
+                <div class="text-[11px] font-bold text-emerald-900">${item.label}</div>
+                <div class="text-[9px] font-extrabold text-emerald-600 uppercase mt-0.5">LUNAS</div>
               </div>
             `;
           } else if (isFuture) {
+            // Muncul mulai tanggal 28 (bulan berikutnya): tampilan abu-abu "BELUM BAYAR"
             return `
-              <div class="p-2 rounded-xl bg-forest-900/70 border border-forest-700 text-center">
-                <div class="text-[11px] font-bold text-emerald-100/60">${item.label}</div>
-                <div class="text-[9px] font-semibold text-emerald-100/40 uppercase mt-0.5">Belum</div>
+              <div class="p-2 rounded-xl bg-slate-200/70 border border-slate-300 text-center">
+                <div class="text-[11px] font-bold text-slate-700">${item.label}</div>
+                <div class="text-[8.5px] font-semibold text-slate-600 uppercase mt-0.5 leading-tight">BELUM BAYAR</div>
+              </div>
+            `;
+          } else if (isActiveMonth && now.getDate() <= 5) {
+            // Masa tenggang tanggal 1 - 5: tampilan abu-abu "BELUM BAYAR" (belum merah / tertunggak)
+            return `
+              <div class="p-2 rounded-xl bg-slate-200/70 border border-slate-300 text-center">
+                <div class="text-[11px] font-bold text-slate-700">${item.label}</div>
+                <div class="text-[8.5px] font-semibold text-slate-600 uppercase mt-0.5 leading-tight">BELUM BAYAR</div>
               </div>
             `;
           } else {
             return `
-              <div class="p-2 rounded-xl bg-red-500/15 border ${isActiveMonth ? 'border-red-400 ring-1 ring-red-400/40' : 'border-red-500/40'} text-center">
-                <div class="text-[11px] font-bold text-white">${item.label}</div>
-                <div class="text-[9px] font-extrabold text-red-400 uppercase mt-0.5">BELUM</div>
+              <div class="p-2 rounded-xl bg-red-50 border ${isActiveMonth ? 'border-red-500 ring-1 ring-red-300' : 'border-red-200'} text-center">
+                <div class="text-[11px] font-bold text-red-900">${item.label}</div>
+                <div class="text-[9px] font-extrabold text-red-600 uppercase mt-0.5">BELUM</div>
               </div>
             `;
           }
@@ -1413,19 +1515,19 @@
       }
       const dateTimeText = paidDate !== '-' ? (timeText ? `${paidDate} ${timeText}` : paidDate) : '';
       const badgeHtml = `
-        <span class="inline-flex items-center gap-2 text-[11px] font-bold">
-          ${dateTimeText ? `<span class="text-emerald-100/90 font-semibold">${escapeHtml(dateTimeText)}</span>` : ''}
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-200">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold">
+          ${dateTimeText ? `<span class="text-emerald-800/80 font-semibold">${escapeHtml(dateTimeText)}</span>` : ''}
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-emerald-200 text-emerald-900 shadow-xs">
             <span>${escapeHtml(latest.nama)}</span>
-            <span class="text-emerald-400/70">•</span>
+            <span class="text-emerald-400">•</span>
             <span>${escapeHtml(latest.plat)}</span>
-            <span class="text-emerald-400/70">•</span>
-            <span class="inline-flex items-center gap-1 text-emeraldAccent-400">✓ ${escapeHtml(periodText)}</span>
+            <span class="text-emerald-400">•</span>
+            <span class="inline-flex items-center gap-0.5 text-emerald-600">✓ ${escapeHtml(periodText)}</span>
           </span>
-          <span class="text-emerald-300/80 font-medium text-[10px]">Tekan untuk detail</span>
+          <span class="text-emerald-700 font-medium text-[10px]">Tekan untuk detail</span>
         </span>
       `;
-      const sepHtml = `<span class="mx-6 text-emerald-500/40">•</span>`;
+      const sepHtml = `<span class="mx-3 text-emerald-300">•</span>`;
       track.innerHTML = Array(6).fill(badgeHtml).join(sepHtml) + sepHtml;
       bar.classList.remove('hidden');
     }
@@ -1521,24 +1623,24 @@
       if (countEl) countEl.textContent = `(${filtered.length} unit)`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-4 text-xs text-emerald-100/50">Tidak ada data pada kategori ini.</div>`;
+        container.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">Tidak ada data pada kategori ini.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(m => {
         const isPenghuni = Boolean(m.isPenghuniFoba || m.status === 'PENGHUNI');
         const isLunas = m.status === 'LUNAS' || isPenghuni;
-        const statusLabel = isPenghuni ? 'Penghuni / Alumni / Khusus' : isLunas ? 'Lunas' : `${m.tunggakanBulan} Bln`;
-        const statusColor = isPenghuni ? 'text-amber-300' : isLunas ? 'text-emeraldAccent-400' : 'text-red-400';
-        const borderHover = isPenghuni ? 'hover:border-amber-400/60' : isLunas ? 'hover:border-emerald-500/50' : 'hover:border-red-500/40';
+        const statusLabel = isPenghuni ? 'Khusus' : isLunas ? 'Lunas' : `${m.tunggakanBulan} Bln`;
+        const statusColor = isPenghuni ? 'text-amber-700' : isLunas ? 'text-emerald-600' : 'text-red-600';
+        const borderHover = isPenghuni ? 'hover:border-amber-300' : isLunas ? 'hover:border-emerald-300' : 'hover:border-red-300';
         const safePlat = escapeHtml(m.plat);
 
         return `
           <button type="button" onclick="quickSelectMember('${safePlat.replace(/'/g, "\\'")}')"
-            class="w-full text-left p-2.5 rounded-xl bg-forest-900/90 border border-forest-700 ${borderHover} flex items-center justify-between gap-2 transition cursor-pointer">
+            class="w-full text-left p-2.5 rounded-xl bg-slate-50 border border-slate-200 ${borderHover} hover:bg-white flex items-center justify-between gap-2 transition cursor-pointer shadow-xs">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-white truncate">${escapeHtml(m.nama)}</div>
-              <div class="text-[10.5px] font-medium text-emerald-100/60 truncate">${safePlat} • ${escapeHtml(m.jenis)}</div>
+              <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.nama)}</div>
+              <div class="text-[10.5px] font-medium text-slate-500 truncate">${safePlat} • ${escapeHtml(m.jenis)}</div>
             </div>
             <span class="text-[10.5px] font-extrabold ${statusColor} shrink-0">${statusLabel}</span>
           </button>
