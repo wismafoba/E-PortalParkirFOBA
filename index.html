@@ -73,10 +73,6 @@
       box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.16), 0 4px 8px -2px rgba(15, 23, 42, 0.08);
     }
     .card-inner {
-      background: #e2e8f0;
-      border: 2px solid #94a3b8;
-    }
-    .card-inner {
       background: #f1f5f9;
       border: 1.5px solid #cbd5e1;
     }
@@ -385,30 +381,6 @@
               <!-- Populated dynamically via JS -->
             </div>
             <p id="detailSpecialNote" class="hidden text-[11px] font-bold text-emerald-950 bg-emerald-100 border-2 border-emerald-500 rounded-xl px-3 py-2 mt-2"></p>
-          </div>
-
-          <!-- Amount Box -->
-          <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-            <div>
-              <div id="detailAmountLabel" class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Jumlah Bayar</div>
-              <div id="detailAmountValue" class="text-2xl font-extrabold text-emerald-600 mt-1 tracking-tight tabular-nums">Rp 400.000</div>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shrink-0 shadow-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Payment Recap Grid (Okt 2026 - Des 2027) -->
-          <div class="rounded-2xl p-3.5 bg-slate-50 border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span id="rekapGridTitle" class="text-[10px] font-bold tracking-wider uppercase text-slate-600">Rekap Bayar (Okt 2026 – Des 2027)</span>
-            </div>
-            <div id="rekapMonthsGrid" class="grid grid-cols-4 gap-2">
-              <!-- Populated dynamically via JS -->
-            </div>
-            <p id="detailSpecialNote" class="hidden text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 mt-2"></p>
           </div>
 
           <!-- WhatsApp Action Button -->
@@ -1521,12 +1493,26 @@
       const grid = document.getElementById('rekapMonthsGrid');
       if (grid) {
         const now = new Date();
+        // Jika member DIBERHENTIKAN, batasi bulan terakhir yang ditampilkan sampai bulan tanggal diberhentikan
+        let maxMonthKeyForTerminated = null;
+        if (isDiberhentikan) {
+          const termDate = parseIndonesianDateToObj(m.tanggalDiberhentikan || '28 DESEMBER 2026');
+          if (termDate) {
+            maxMonthKeyForTerminated = `${termDate.getFullYear()}-${String(termDate.getMonth() + 1).padStart(2, '0')}`;
+          }
+        }
+
         const visibleMonths = RECAP_MONTHS.filter(item => {
           const meta = m.paymentMeta && m.paymentMeta[item.key];
           const isPaid = Boolean(m.payments && m.payments[item.key]);
           const isPenghuniCell = Boolean(meta && meta.isPenghuniFoba) || isPenghuni;
           const isNotApplicable = Boolean(meta && meta.isNotApplicable);
           const isCurrentOrPast = item.key <= activePeriod.key;
+
+          // Hentikan kolom tagihan baru setelah bulan pemberhentian
+          if (isDiberhentikan && maxMonthKeyForTerminated && item.key > maxMonthKeyForTerminated) {
+            return false;
+          }
 
           // Tampilkan jika sudah LUNAS, atau masuk periode berjalan/lalu (tertunggak/khusus)
           if (isPaid && !isPenghuniCell) return true;
