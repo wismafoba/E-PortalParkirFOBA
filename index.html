@@ -69,8 +69,12 @@
     }
     .card-surface {
       background: #ffffff;
-      border: 1.5px solid rgba(15, 23, 42, 0.14);
-      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+      border: 2px solid rgba(15, 23, 42, 0.28);
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.16), 0 4px 8px -2px rgba(15, 23, 42, 0.08);
+    }
+    .card-inner {
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
     }
     .card-inner {
       background: #f1f5f9;
@@ -234,12 +238,12 @@
     <div id="pageHome" class="space-y-2.5">
     <!-- Running Marquee Pop-up: Inputan Masuk Terbaru (Kanan ke Kiri) -->
     <button id="latestPaidMarqueeBar" type="button" onclick="inspectLatestPaidFromMarquee()"
-      class="hidden w-full flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 overflow-hidden cursor-pointer hover:bg-emerald-100/70 transition shadow-sm">
-      <span class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[9px] font-extrabold uppercase tracking-wider shrink-0">
+      class="hidden w-full flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-xs text-emerald-950 overflow-hidden cursor-pointer hover:bg-emerald-200 transition shadow-sm">
+      <span class="px-2.5 py-0.5 rounded-lg bg-emerald-700 text-white text-[9px] font-extrabold uppercase tracking-wider shrink-0">
         Baru Masuk
       </span>
       <div class="marquee-wrapper flex-1 overflow-hidden text-left">
-        <span id="latestPaidMarqueeText" class="marquee-track font-semibold text-emerald-900">
+        <span id="latestPaidMarqueeText" class="marquee-track font-bold text-emerald-950">
           Menunggu inputan pembayaran terbaru...
         </span>
       </div>
@@ -248,8 +252,8 @@
     <!-- 2. SEARCH PANEL -->
     <section class="card-surface rounded-3xl p-4 sm:p-5 space-y-3.5">
       <div class="flex items-center justify-between gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-extrabold tracking-wider uppercase text-emerald-800 shadow-xs">
-          <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border-2 border-emerald-500 text-[10.5px] font-extrabold tracking-wider uppercase text-emerald-950 shadow-xs">
+          <svg class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <span>Cek Plat / Nama</span>
@@ -258,12 +262,12 @@
 
       <!-- Search Input -->
       <div class="relative flex items-center">
-        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-4 h-4 text-slate-600 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
         <input id="searchInput" type="text" autocomplete="off"
           placeholder="B1234ABC / B-1234-ABC / b 1234 abc / NAMA"
-          class="w-full px-10 py-3 rounded-2xl bg-slate-100/80 border-2 border-slate-300 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm font-bold text-slate-900 text-center placeholder:text-[10px] placeholder:tracking-tight placeholder:text-slate-500 placeholder:font-medium placeholder:text-center uppercase transition" />
+          class="w-full px-10 py-3 rounded-2xl bg-slate-200/80 border-2 border-slate-500 focus:bg-white focus:border-emerald-700 focus:ring-4 focus:ring-emerald-600/20 outline-none text-sm font-extrabold text-slate-950 text-center placeholder:text-[10px] placeholder:tracking-tight placeholder:text-slate-600 placeholder:font-semibold placeholder:text-center uppercase transition" />
         <button id="btnClearSearch" type="button" onclick="clearSearch()" aria-label="Hapus pencarian"
           class="hidden absolute right-2.5 w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition cursor-pointer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -277,7 +281,7 @@
 
       <!-- Primary CTA Button -->
       <button type="button" onclick="handleSearch()"
-        class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition cursor-pointer">
+        class="w-full py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-700/30 transition cursor-pointer">
         <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
           <path d="m9 12 2 2 4-4"/>
@@ -289,14 +293,14 @@
     <!-- 3. MEMBER DETAIL VIEW (Hidden until matched) -->
     <div id="memberDetailContainer" class="hidden space-y-3 fade-in-up">
       <!-- Unified Minimalist Member Card + Collapsible Billing Section -->
-      <section class="relative overflow-hidden card-surface rounded-3xl p-4 sm:p-5 space-y-3.5 border border-emerald-200/80 uppercase">
+      <section class="relative overflow-hidden card-surface rounded-3xl p-4 sm:p-5 space-y-3.5 border-2 border-emerald-500 uppercase">
         <!-- Decorative Top Accent -->
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-emerald-600 to-teal-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-emerald-700 to-teal-600"></div>
 
         <!-- Top Badges Row -->
         <div class="relative flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-extrabold tracking-wider text-emerald-700 shrink-0">
+            <span id="detailRegBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-extrabold tracking-wider text-emerald-700 shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               TERDAFTAR
             </span>
@@ -340,7 +344,7 @@
 
         <!-- Button to Toggle Billing Status inside Member Card -->
         <button id="btnToggleTagihan" type="button" onclick="toggleTagihanSection()"
-          class="relative w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] border border-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+          class="relative w-full py-2.5 px-3 rounded-xl bg-emerald-100 hover:bg-emerald-200 active:scale-[0.99] border-2 border-emerald-500 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
           <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
           </svg>
@@ -351,12 +355,36 @@
         </button>
 
         <!-- Merged Collapsible Billing Status Section -->
-        <div id="billingSection" class="hidden pt-3 border-t border-slate-100 space-y-3">
+        <div id="billingSection" class="hidden pt-3 border-t-2 border-slate-300 space-y-3">
           <div>
-            <h2 id="detailStatusHeadline" class="text-xl font-extrabold text-slate-900 tracking-tight leading-snug">LUNAS — DESEMBER 2026</h2>
-            <p id="detailStatusSubtext" class="text-xs font-medium mt-1 text-emerald-700">
+            <h2 id="detailStatusHeadline" class="text-xl font-extrabold text-slate-950 tracking-tight leading-snug">LUNAS — DESEMBER 2026</h2>
+            <p id="detailStatusSubtext" class="text-xs font-bold mt-1 text-emerald-800">
               Tunggakan: 0 Bulan (Rp 0) • Tarif Rp 400.000/bln
             </p>
+          </div>
+
+          <!-- Amount Box -->
+          <div class="rounded-2xl p-4 bg-slate-200/80 border-2 border-slate-500 flex items-center justify-between gap-3 shadow-xs">
+            <div>
+              <div id="detailAmountLabel" class="text-[10px] font-extrabold uppercase tracking-widest text-slate-800">Jumlah Bayar</div>
+              <div id="detailAmountValue" class="text-2xl font-extrabold text-emerald-800 mt-1 tracking-tight tabular-nums">Rp 400.000</div>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-white border-2 border-slate-400 flex items-center justify-center text-emerald-700 shrink-0 shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Payment Recap Grid (Okt 2026 - Des 2027) -->
+          <div class="rounded-2xl p-3.5 bg-slate-200/70 border-2 border-slate-400 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="rekapGridTitle" class="text-[10px] font-extrabold tracking-wider uppercase text-slate-900">Rekap Bayar (Okt 2026 – Des 2027)</span>
+            </div>
+            <div id="rekapMonthsGrid" class="grid grid-cols-4 gap-2">
+              <!-- Populated dynamically via JS -->
+            </div>
+            <p id="detailSpecialNote" class="hidden text-[11px] font-bold text-emerald-950 bg-emerald-100 border-2 border-emerald-500 rounded-xl px-3 py-2 mt-2"></p>
           </div>
 
           <!-- Amount Box -->
@@ -424,59 +452,59 @@
       <div class="grid grid-cols-2 gap-2.5">
         <!-- Total Unit -->
         <button type="button" id="cardTotal" onclick="selectSummaryFilter('all')"
-          class="text-left p-3.5 rounded-2xl bg-slate-100/90 border-2 border-slate-300 hover:border-slate-400 hover:bg-slate-200/60 transition cursor-pointer relative">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Total Unit</div>
-          <div id="sumTotalUnit" class="text-2xl font-extrabold text-slate-900 mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-slate-200 border-2 border-slate-500 hover:border-slate-700 hover:bg-slate-300/80 transition cursor-pointer relative shadow-xs">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-800">Total Unit</div>
+          <div id="sumTotalUnit" class="text-2xl font-extrabold text-slate-950 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-slate-600">Terdaftar aktif</span>
-            <span class="text-[9px] text-slate-500">▾</span>
+            <span class="text-[10.5px] font-semibold text-slate-700">Terdaftar aktif</span>
+            <span class="text-[9px] text-slate-700">▾</span>
           </div>
         </button>
 
         <!-- Lunas Bulan Berjalan -->
         <button type="button" id="cardLunas" onclick="selectSummaryFilter('lunas')"
-          class="text-left p-3.5 rounded-2xl bg-emerald-100/75 border-2 border-emerald-400 hover:border-emerald-500 hover:bg-emerald-100 transition cursor-pointer relative">
-          <div id="cardLunasLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Lunas Des 2026</div>
-          <div id="sumLunas" class="text-2xl font-extrabold text-emerald-700 mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-emerald-200/85 border-2 border-emerald-600 hover:border-emerald-700 hover:bg-emerald-200 transition cursor-pointer relative shadow-xs">
+          <div id="cardLunasLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">Lunas Des 2026</div>
+          <div id="sumLunas" class="text-2xl font-extrabold text-emerald-900 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-emerald-800/80">Sudah bayar</span>
-            <span class="text-[9px] text-emerald-600">▾</span>
+            <span class="text-[10.5px] font-semibold text-emerald-900">Sudah bayar</span>
+            <span class="text-[9px] text-emerald-800">▾</span>
           </div>
         </button>
 
         <!-- Menunggak Bulan Berjalan -->
         <button type="button" id="cardMenunggak" onclick="selectSummaryFilter('menunggak')"
-          class="text-left p-3.5 rounded-2xl bg-red-100/75 border-2 border-red-400 hover:border-red-500 hover:bg-red-100 transition cursor-pointer relative">
-          <div id="cardMenunggakLabel" class="text-[10px] font-bold uppercase tracking-wider text-red-800">Menunggak Des 2026</div>
-          <div id="sumMenunggak" class="text-2xl font-extrabold text-red-700 mt-1.5 leading-none tabular-nums">0</div>
+          class="text-left p-3.5 rounded-2xl bg-red-200/85 border-2 border-red-600 hover:border-red-700 hover:bg-red-200 transition cursor-pointer relative shadow-xs">
+          <div id="cardMenunggakLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-red-950">Menunggak Des 2026</div>
+          <div id="sumMenunggak" class="text-2xl font-extrabold text-red-900 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
-            <span class="text-[10.5px] text-red-800/80">Perlu tindak lanjut</span>
-            <span class="text-[9px] text-red-600">▾</span>
+            <span class="text-[10.5px] font-semibold text-red-900">Perlu tindak lanjut</span>
+            <span class="text-[9px] text-red-800">▾</span>
           </div>
         </button>
 
         <!-- Total Masuk Bulan Berjalan -->
         <button type="button" id="cardMasuk" onclick="selectSummaryFilter('lunas')"
-          class="text-left p-3.5 rounded-2xl bg-emerald-100/75 border-2 border-emerald-400 hover:border-emerald-500 hover:bg-emerald-100 transition cursor-pointer relative">
-          <div id="cardMasukLabel" class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Total Masuk Des 2026</div>
-          <div id="sumTotalMasuk" class="text-[16.5px] sm:text-[17.5px] font-extrabold text-emerald-700 mt-2 leading-none truncate tabular-nums">Rp 0</div>
+          class="text-left p-3.5 rounded-2xl bg-emerald-200/85 border-2 border-emerald-600 hover:border-emerald-700 hover:bg-emerald-200 transition cursor-pointer relative shadow-xs">
+          <div id="cardMasukLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">Total Masuk Des 2026</div>
+          <div id="sumTotalMasuk" class="text-[16.5px] sm:text-[17.5px] font-extrabold text-emerald-900 mt-2 leading-none truncate tabular-nums">Rp 0</div>
           <div class="flex items-center justify-between mt-2.5">
-            <span class="text-[10px] text-emerald-800/80">Kas bulan ini</span>
-            <span class="text-[9px] text-emerald-600">▾</span>
+            <span class="text-[10px] font-semibold text-emerald-900">Kas bulan ini</span>
+            <span class="text-[9px] text-emerald-800">▾</span>
           </div>
         </button>
 
         <!-- Penghuni / Alumni / Khusus (Soft Gold) -->
         <button type="button" id="cardPenghuni" onclick="selectSummaryFilter('penghuni')"
-          class="col-span-2 text-left p-3.5 rounded-2xl bg-amber-100/80 border-2 border-amber-400 hover:border-amber-500 hover:bg-amber-100 transition cursor-pointer relative">
+          class="col-span-2 text-left p-3.5 rounded-2xl bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-300 border-2 border-amber-600 hover:border-amber-700 transition cursor-pointer relative shadow-xs">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-900">Penghuni / Alumni / Khusus</div>
-              <div class="text-[10.5px] text-amber-800/90 mt-0.5">Unit khusus bebas iuran bulanan (Rp 0)</div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950">Penghuni / Alumni / Khusus</div>
+              <div class="text-[10.5px] font-semibold text-amber-900 mt-0.5">Unit khusus bebas iuran bulanan (Rp 0)</div>
             </div>
             <div class="text-right shrink-0">
-              <div id="sumPenghuni" class="text-2xl font-extrabold text-amber-700 leading-none tabular-nums">0</div>
-              <div class="text-[9.5px] font-semibold text-amber-800 mt-1">Lihat daftar ▾</div>
+              <div id="sumPenghuni" class="text-2xl font-extrabold text-amber-950 leading-none tabular-nums">0</div>
+              <div class="text-[9.5px] font-bold text-amber-900 mt-1">Lihat daftar ▾</div>
             </div>
           </div>
         </button>
@@ -484,7 +512,7 @@
 
       <!-- Print A4 Summary Report Button -->
       <button id="btnDownloadReport" type="button" onclick="downloadCurrentPeriodReport()"
-        class="w-full py-2.5 px-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] border border-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-xs">
+        class="w-full py-2.5 px-3.5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 active:scale-[0.99] border-2 border-emerald-600 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-xs">
         <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
@@ -690,6 +718,13 @@
       const now = new Date();
       let y = now.getFullYear();
       let m = now.getMonth() + 1;
+      if (now.getDate() >= 28) {
+        m += 1;
+        if (m > 12) {
+          m = 1;
+          y += 1;
+        }
+      }
       if (y < 2026 || (y === 2026 && m < 10)) {
         y = 2026;
         m = 10;
@@ -706,6 +741,37 @@
         labelUpper: `${INDONESIAN_MONTHS_UPPER[m - 1]} ${y}`,
         labelTitle: `${INDONESIAN_MONTHS_TITLE[m - 1]} ${y}`
       };
+    }
+
+    function parseIndonesianDateToObj(dateStr) {
+      if (!dateStr) return null;
+      const monthMap = {
+        JANUARI: 0, JAN: 0, FEBRUARI: 1, FEB: 1, MARET: 2, MAR: 2,
+        APRIL: 3, APR: 3, MEI: 4, JUNI: 5, JUN: 5, JULI: 6, JUL: 6,
+        AGUSTUS: 7, AGT: 7, AGU: 7, SEPTEMBER: 8, SEP: 8,
+        OKTOBER: 9, OKT: 9, NOVEMBER: 10, NOV: 10, DESEMBER: 11, DES: 11
+      };
+      const m1 = String(dateStr).toUpperCase().match(/(\d{1,2})\s+([A-Z]+)\s+(\d{4})/);
+      if (m1 && monthMap[m1[2]] !== undefined) {
+        return new Date(parseInt(m1[3], 10), monthMap[m1[2]], parseInt(m1[1], 10));
+      }
+      const m2 = String(dateStr).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (m2) {
+        let yr = parseInt(m2[3], 10);
+        if (yr < 100) yr += 2000;
+        return new Date(yr, parseInt(m2[2], 10) - 1, parseInt(m2[1], 10));
+      }
+      return null;
+    }
+
+    function isMemberActiveForCurrentPeriod(m) {
+      if (!m || (!m.isDiberhentikan && m.status !== 'DIBERHENTIKAN')) return true;
+      const termDate = parseIndonesianDateToObj(m.tanggalDiberhentikan || '28 DESEMBER 2026');
+      if (!termDate) return false;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const effective = new Date(termDate.getFullYear(), termDate.getMonth(), termDate.getDate());
+      return today < effective;
     }
 
     let lastObservedPeriodKey = getCurrentPeriod().key;
@@ -1011,6 +1077,13 @@
           }
         }
 
+        const isDiberhentikan = Boolean(ketVal && /DIBERHENTIKAN|NON-?AKTIF|KELUAR/i.test(ketVal));
+        let tanggalDiberhentikan = '';
+        if (isDiberhentikan) {
+          const dateMatch = ketVal.match(/(\d{1,2}\s+[A-Za-z]+\s+\d{4}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/);
+          tanggalDiberhentikan = dateMatch ? dateMatch[1].toUpperCase() : '28 DESEMBER 2026';
+        }
+
         RECAP_MONTHS.forEach(m => {
           const cIdx = monthColMap[m.key];
           const cellInfo = cIdx !== undefined ? parsePaymentCell(r[cIdx]) : { paid: false, isPeriodeLalu: false, isNotApplicable: false, isPenghuniFoba: false, amount: 0 };
@@ -1038,7 +1111,21 @@
         }
 
         let status = 'LUNAS';
-        if (isPenghuniFoba) {
+        if (isDiberhentikan) {
+          const termDate = parseIndonesianDateToObj(tanggalDiberhentikan);
+          const nowDateObj = new Date();
+          const todayStart = new Date(nowDateObj.getFullYear(), nowDateObj.getMonth(), nowDateObj.getDate());
+          const isEffectiveYet = !termDate || todayStart >= new Date(termDate.getFullYear(), termDate.getMonth(), termDate.getDate());
+          if (isEffectiveYet) {
+            status = 'DIBERHENTIKAN';
+          } else if (isPenghuniFoba) {
+            status = 'PENGHUNI';
+            tunggakanBulan = 0;
+            tarif = 0;
+          } else if (tunggakanBulan > 0) {
+            status = 'MENUNGGAK';
+          }
+        } else if (isPenghuniFoba) {
           status = 'PENGHUNI';
           tunggakanBulan = 0;
           tarif = 0;
@@ -1056,6 +1143,8 @@
           hp: hpVal || '-',
           tarif,
           status,
+          isDiberhentikan,
+          tanggalDiberhentikan,
           isPenghuniFoba,
           isPeriodeLaluDes,
           tunggakanBulan,
@@ -1201,13 +1290,15 @@
         }
 
         const countEl = document.getElementById('headerUnitCount');
-        if (countEl) countEl.textContent = `${members.length} unit terdaftar`;
+        const activeCount = members.filter(m => isMemberActiveForCurrentPeriod(m)).length;
+        if (countEl) countEl.textContent = `${activeCount} unit terdaftar`;
         refreshAllViews();
       } catch (err) {
         if (members.length === 0) {
           members = FALLBACK_MEMBERS;
           const countEl = document.getElementById('headerUnitCount');
-          if (countEl) countEl.textContent = `${members.length} unit terdaftar`;
+          const activeCount = members.filter(m => isMemberActiveForCurrentPeriod(m)).length;
+          if (countEl) countEl.textContent = `${activeCount} unit terdaftar`;
           refreshAllViews();
         }
         if (isManual) showToast('Gagal memuat data terbaru, menampilkan data tersimpan.');
@@ -1319,9 +1410,10 @@
           hpLinkEl.classList.add('pointer-events-none');
         }
       }
-
+      const isDiberhentikan = Boolean(m.isDiberhentikan || m.status === 'DIBERHENTIKAN');
       const isPenghuni = Boolean(m.isPenghuniFoba || m.status === 'PENGHUNI');
       const isLunas = m.status === 'LUNAS' || isPenghuni;
+      const regBadge = document.getElementById('detailRegBadge');
       const roleLabel = document.getElementById('detailRoleLabel');
       const headerBadge = document.getElementById('detailHeaderStatusBadge');
       const headline = document.getElementById('detailStatusHeadline');
@@ -1330,9 +1422,22 @@
       const amountValue = document.getElementById('detailAmountValue');
       const waBtn = document.getElementById('btnWhatsAppAction');
       const waText = document.getElementById('btnWhatsAppText');
+      if (!headline || !subtext || !amountLabel || !amountValue || !waBtn || !waText) return;
+      if (regBadge) {
+        if (isDiberhentikan) {
+          regBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>TIDAK TERDAFTAR`;
+          regBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-[9.5px] font-extrabold tracking-wider text-red-700 shrink-0';
+        } else {
+          regBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>TERDAFTAR`;
+          regBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9.5px] font-extrabold tracking-wider text-emerald-700 shrink-0';
+        }
+      }
 
       if (roleLabel) {
-        if (isPenghuni) {
+        if (isDiberhentikan) {
+          roleLabel.textContent = '';
+          roleLabel.className = 'hidden';
+        } else if (isPenghuni) {
           roleLabel.textContent = '';
           roleLabel.className = 'hidden';
         } else if (m.tarif !== DEFAULT_TARIF) {
@@ -1344,26 +1449,43 @@
         }
       }
 
-      if (isPenghuni) {
+      if (isDiberhentikan) {
+        if (headerBadge) {
+          const tglHentiRaw = (m.tanggalDiberhentikan || '28 Desember 2026').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+          headerBadge.innerHTML = `<div class="leading-tight"><div>DIBERHENTIKAN</div><div class="text-[8.5px] font-medium italic normal-case tracking-normal text-slate-300 mt-0.5">${escapeHtml(tglHentiRaw)}</div></div>`;
+          headerBadge.className = 'px-3 py-1 rounded-xl text-[10px] font-extrabold uppercase tracking-wide text-center bg-slate-800 text-white border border-slate-700 shrink-0';
+        }
+        headline.classList.remove('hidden');
+        headline.textContent = `DIBERHENTIKAN — EX-MEMBER`;
+        subtext.textContent = `Tanggal Diberhentikan: ${m.tanggalDiberhentikan || '28 DESEMBER 2026'} • Sisa Tunggakan: ${m.tunggakanBulan} Bulan (${formatRupiah(m.tunggakanBulan * m.tarif)})`;
+        subtext.className = 'text-xs font-semibold mt-1 text-red-600';
+
+        amountLabel.textContent = 'Status Keanggotaan';
+        amountValue.textContent = 'NON-AKTIF';
+        amountValue.className = 'text-xl font-extrabold text-slate-700 mt-0.5';
+
+        waBtn.className = 'w-full py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-slate-800 hover:bg-slate-900 text-white shadow-md';
+        waText.textContent = 'Hubungi Ex-Member via WA';
+      } else if (isPenghuni) {
         if (headerBadge) {
           headerBadge.textContent = 'PENGHUNI / ALUMNI / KHUSUS';
-          headerBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-amber-100 text-amber-900 border border-amber-300';
+          headerBadge.className = 'px-3 py-1 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-amber-950 border border-amber-500/70 shadow-sm shadow-amber-500/30 shrink-0';
         }
-        headline.textContent = '';
-        headline.classList.add('hidden');
-        subtext.textContent = 'Status Khusus • Bebas Iuran Bulanan (Rp 0/bln)';
+        headline.classList.remove('hidden');
+        headline.textContent = 'BEBAS IURAN — UNIT KHUSUS';
+        subtext.textContent = 'Penghuni / Alumni / Khusus • Tidak dikenakan tagihan bulanan';
         subtext.className = 'text-xs font-medium mt-1 text-amber-700';
 
-        amountLabel.textContent = 'Keterangan Iuran';
+        amountLabel.textContent = 'Jumlah Bayar';
         amountValue.textContent = 'Rp 0';
-        amountValue.className = 'text-xl font-extrabold text-amber-700 mt-0.5';
+        amountValue.className = 'text-2xl font-extrabold text-amber-600 mt-0.5';
 
-        waBtn.className = 'w-full py-3 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/30';
+        waBtn.className = 'w-full py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/30';
         waText.textContent = 'Hubungi Member via WA';
       } else if (isLunas) {
         if (headerBadge) {
           headerBadge.textContent = 'LUNAS';
-          headerBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-300';
+          headerBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-700 border border-emerald-300';
         }
         headline.classList.remove('hidden');
         headline.textContent = `LUNAS — ${activePeriod.labelUpper}`;
@@ -1399,29 +1521,16 @@
       const grid = document.getElementById('rekapMonthsGrid');
       if (grid) {
         const now = new Date();
-        let nextMonthKey = null;
-        if (now.getDate() >= 28) {
-          let ny = activePeriod.year;
-          let nm = activePeriod.month + 1;
-          if (nm > 12) {
-            nm = 1;
-            ny += 1;
-          }
-          nextMonthKey = `${ny}-${String(nm).padStart(2, '0')}`;
-        }
-
         const visibleMonths = RECAP_MONTHS.filter(item => {
           const meta = m.paymentMeta && m.paymentMeta[item.key];
           const isPaid = Boolean(m.payments && m.payments[item.key]);
           const isPenghuniCell = Boolean(meta && meta.isPenghuniFoba) || isPenghuni;
           const isNotApplicable = Boolean(meta && meta.isNotApplicable);
           const isCurrentOrPast = item.key <= activePeriod.key;
-          const isUnlockedNextMonth = nextMonthKey && item.key === nextMonthKey;
 
-          // Tampilkan jika sudah LUNAS, atau masuk periode berjalan/lalu (tertunggak/khusus), atau bulan berikutnya mulai tanggal 28
+          // Tampilkan jika sudah LUNAS, atau masuk periode berjalan/lalu (tertunggak/khusus)
           if (isPaid && !isPenghuniCell) return true;
           if (isCurrentOrPast && !isNotApplicable) return true;
-          if (isUnlockedNextMonth && !isNotApplicable) return true;
           return false;
         });
 
@@ -1435,46 +1544,46 @@
 
           if (isPenghuniCell) {
             return `
-              <div class="p-2 rounded-xl bg-amber-50 border ${isActiveMonth ? 'border-amber-400 ring-1 ring-amber-300' : 'border-amber-200'} text-center">
-                <div class="text-[11px] font-bold text-amber-900">${item.label}</div>
-                <div class="text-[8.5px] font-extrabold text-amber-700 uppercase mt-0.5">KHUSUS</div>
+              <div class="p-2 rounded-xl bg-gradient-to-br from-amber-200 via-yellow-200 to-amber-300 border-2 ${isActiveMonth ? 'border-amber-700 ring-2 ring-amber-400 shadow-sm' : 'border-amber-600'} text-center">
+                <div class="text-[11px] font-extrabold text-amber-950">${item.label}</div>
+                <div class="text-[9.5px] font-extrabold text-amber-950 uppercase mt-0.5 leading-tight tracking-wide">Free</div>
               </div>
             `;
           } else if (isNotApplicable) {
             return `
-              <div class="p-2 rounded-xl bg-slate-100 border border-slate-200 text-center opacity-60">
-                <div class="text-[11px] font-bold text-slate-500">${item.label}</div>
-                <div class="text-[9px] font-semibold text-slate-400 uppercase mt-0.5">-</div>
+              <div class="p-2 rounded-xl bg-slate-200 border-2 border-slate-400 text-center opacity-75">
+                <div class="text-[11px] font-extrabold text-slate-700">${item.label}</div>
+                <div class="text-[9px] font-bold text-slate-600 uppercase mt-0.5">-</div>
               </div>
             `;
           } else if (isPaid) {
             return `
-              <div class="p-2 rounded-xl bg-emerald-50 border ${isActiveMonth ? 'border-emerald-500 ring-1 ring-emerald-300' : 'border-emerald-200'} text-center">
-                <div class="text-[11px] font-bold text-emerald-900">${item.label}</div>
-                <div class="text-[9px] font-extrabold text-emerald-600 uppercase mt-0.5">LUNAS</div>
+              <div class="p-2 rounded-xl bg-emerald-200/90 border-2 ${isActiveMonth ? 'border-emerald-700 ring-2 ring-emerald-400' : 'border-emerald-600'} text-center">
+                <div class="text-[11px] font-extrabold text-emerald-950">${item.label}</div>
+                <div class="text-[9.5px] font-extrabold text-emerald-900 uppercase mt-0.5">LUNAS</div>
               </div>
             `;
           } else if (isFuture) {
             // Muncul mulai tanggal 28 (bulan berikutnya): tampilan abu-abu "BELUM BAYAR"
             return `
-              <div class="p-2 rounded-xl bg-slate-200/70 border border-slate-300 text-center">
-                <div class="text-[11px] font-bold text-slate-700">${item.label}</div>
-                <div class="text-[8.5px] font-semibold text-slate-600 uppercase mt-0.5 leading-tight">BELUM BAYAR</div>
+              <div class="p-2 rounded-xl bg-slate-300 border-2 border-slate-500 text-center">
+                <div class="text-[11px] font-extrabold text-slate-900">${item.label}</div>
+                <div class="text-[8.5px] font-extrabold text-slate-800 uppercase mt-0.5 leading-tight">BELUM BAYAR</div>
               </div>
             `;
-          } else if (isActiveMonth && now.getDate() <= 5) {
-            // Masa tenggang tanggal 1 - 5: tampilan abu-abu "BELUM BAYAR" (belum merah / tertunggak)
+          } else if (isActiveMonth && (now.getDate() <= 5 || now.getDate() >= 28)) {
+            // Masa tenggang (tgl 28 bulan lalu s/d tgl 5): tampilan kuning "BELUM BAYAR"
             return `
-              <div class="p-2 rounded-xl bg-slate-200/70 border border-slate-300 text-center">
-                <div class="text-[11px] font-bold text-slate-700">${item.label}</div>
-                <div class="text-[8.5px] font-semibold text-slate-600 uppercase mt-0.5 leading-tight">BELUM BAYAR</div>
+              <div class="p-2 rounded-xl bg-amber-200 border-2 border-amber-600 text-center">
+                <div class="text-[11px] font-extrabold text-amber-950">${item.label}</div>
+                <div class="text-[8.5px] font-extrabold text-amber-950 uppercase mt-0.5 leading-tight">BELUM BAYAR</div>
               </div>
             `;
           } else {
             return `
-              <div class="p-2 rounded-xl bg-red-50 border ${isActiveMonth ? 'border-red-500 ring-1 ring-red-300' : 'border-red-200'} text-center">
-                <div class="text-[11px] font-bold text-red-900">${item.label}</div>
-                <div class="text-[9px] font-extrabold text-red-600 uppercase mt-0.5">BELUM</div>
+              <div class="p-2 rounded-xl bg-red-200/90 border-2 ${isActiveMonth ? 'border-red-700 ring-2 ring-red-400' : 'border-red-600'} text-center">
+                <div class="text-[11px] font-extrabold text-red-950">${item.label}</div>
+                <div class="text-[9.5px] font-extrabold text-red-900 uppercase mt-0.5">BELUM</div>
               </div>
             `;
           }
@@ -1494,8 +1603,10 @@
       // WhatsApp message
       const waPhone = formatWhatsAppPhone(m.hp);
       let waMessage = '';
-      if (isPenghuni) {
-        waMessage = `Halo Bapak/Ibu ${m.nama} (${m.plat}), informasi unit *PENGHUNI / ALUMNI / KHUSUS* pada Parkir FOBA dalam status aktif (Rp 0/bln). Terima kasih.`;
+      if (isDiberhentikan) {
+        waMessage = `Halo Bapak/Ibu ${m.nama} (${m.plat}), menginformasikan bahwa status keanggotaan Parkir FOBA telah *DIBERHENTIKAN / NON-AKTIF* per tanggal *${m.tanggalDiberhentikan || '28 DESEMBER 2026'}*. Terima kasih.`;
+      } else if (isPenghuni) {
+        waMessage = `Halo Bapak/Ibu ${m.nama} (${m.plat}), berikut informasi status keanggotaan Parkir FOBA Anda (Penghuni / Alumni / Khusus). Terima kasih.`;
       } else if (isLunas) {
         waMessage = `Halo Bapak/Ibu ${m.nama} (${m.plat}), terima kasih pembayaran iuran parkir FOBA periode *${activePeriod.labelTitle}* sebesar *${formatRupiah(m.tarif)}* telah kami terima (*LUNAS*).`;
       } else {
@@ -1588,22 +1699,24 @@
       if (!latestPaidPlatForMarquee) return;
       switchTab('home');
       const input = document.getElementById('searchInput');
+      const btnClear = document.getElementById('btnClearSearch');
       if (!input) return;
-      input.value = latestPaidPlatForMarquee;
-      document.getElementById('btnClearSearch').classList.remove('hidden');
+      input.value = String(latestPaidPlatForMarquee).trim();
+      if (btnClear) btnClear.classList.remove('hidden');
       handleSearch();
       input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function refreshAllViews() {
       const activePeriod = getCurrentPeriod();
-      const total = members.length;
-      const lunasList = members.filter(m => m.status === 'LUNAS' || m.status === 'PENGHUNI');
-      const penghuniList = members.filter(m => m.isPenghuniFoba || m.status === 'PENGHUNI');
-      const menunggakList = members.filter(m => m.status === 'MENUNGGAK');
+      const activeMembers = members.filter(m => isMemberActiveForCurrentPeriod(m));
+      const total = activeMembers.length;
+      const lunasOnly = activeMembers.filter(m => m.status === 'LUNAS' && !m.isPenghuniFoba);
+      const penghuniOnly = activeMembers.filter(m => m.isPenghuniFoba || m.status === 'PENGHUNI');
+      const menunggakOnly = activeMembers.filter(m => m.status === 'MENUNGGAK');
 
       let totalMasuk = 0;
-      members.forEach(m => {
+      activeMembers.forEach(m => {
         if (m.status === 'LUNAS' && !m.isPenghuniFoba && !m.isPeriodeLaluDes) {
           totalMasuk += Number(m.tarif) || 0;
         }
@@ -1614,9 +1727,9 @@
         if (el) el.textContent = txt;
       };
       setTxt('sumTotalUnit', total);
-      setTxt('sumLunas', lunasList.length);
-      setTxt('sumPenghuni', penghuniList.length);
-      setTxt('sumMenunggak', menunggakList.length);
+      setTxt('sumLunas', lunasOnly.length);
+      setTxt('sumPenghuni', penghuniOnly.length);
+      setTxt('sumMenunggak', menunggakOnly.length);
       setTxt('sumTotalMasuk', formatRupiah(totalMasuk));
 
       updateLatestPaidMarquee();
@@ -1651,14 +1764,14 @@
       let filtered = [];
       let title = '';
       if (currentFilter === 'lunas') {
-        filtered = members.filter(m => m.status === 'LUNAS' || m.status === 'PENGHUNI');
+        filtered = members.filter(m => isMemberActiveForCurrentPeriod(m) && (m.status === 'LUNAS' || m.status === 'PENGHUNI'));
         filtered.sort((a, b) => getMemberPaidSortScore(b) - getMemberPaidSortScore(a));
         title = `Lunas ${activePeriod.labelTitle}`;
       } else if (currentFilter === 'penghuni') {
-        filtered = members.filter(m => m.isPenghuniFoba || m.status === 'PENGHUNI');
+        filtered = members.filter(m => isMemberActiveForCurrentPeriod(m) && (m.isPenghuniFoba || m.status === 'PENGHUNI'));
         title = `Penghuni / Alumni / Khusus`;
       } else if (currentFilter === 'menunggak') {
-        filtered = members.filter(m => m.status === 'MENUNGGAK');
+        filtered = members.filter(m => isMemberActiveForCurrentPeriod(m) && m.status === 'MENUNGGAK');
         filtered.sort((a, b) => {
           const totalA = (a.tunggakanBulan || 0) * (a.tarif || 0);
           const totalB = (b.tunggakanBulan || 0) * (b.tarif || 0);
@@ -1668,7 +1781,7 @@
         });
         title = `Menunggak ${activePeriod.labelTitle}`;
       } else {
-        filtered = [...members];
+        filtered = members.filter(m => isMemberActiveForCurrentPeriod(m));
         title = `Semua Unit Terdaftar`;
       }
 
@@ -1683,9 +1796,11 @@
       container.innerHTML = filtered.map(m => {
         const isPenghuni = Boolean(m.isPenghuniFoba || m.status === 'PENGHUNI');
         const isLunas = m.status === 'LUNAS' || isPenghuni;
-        const statusLabel = isPenghuni ? 'Khusus' : isLunas ? 'Lunas' : `${m.tunggakanBulan} Bln`;
-        const statusColor = isPenghuni ? 'text-amber-700' : isLunas ? 'text-emerald-600' : 'text-red-600';
-        const borderHover = isPenghuni ? 'hover:border-amber-300' : isLunas ? 'hover:border-emerald-300' : 'hover:border-red-300';
+        const statusLabel = isPenghuni
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-amber-950 border border-amber-500/70 text-[8px] font-extrabold tracking-tight shadow-sm">PENGHUNI / ALUMNI / KHUSUS</span>`
+          : isLunas ? 'Lunas' : `${m.tunggakanBulan} Bln`;
+        const statusColor = isPenghuni ? '' : isLunas ? 'text-emerald-600' : 'text-red-600';
+        const borderHover = isPenghuni ? 'hover:border-amber-400' : isLunas ? 'hover:border-emerald-300' : 'hover:border-red-300';
         const safePlat = escapeHtml(m.plat);
 
         return `
@@ -1702,11 +1817,13 @@
     }
 
     function quickSelectMember(plat) {
+      if (!plat) return;
       switchTab('home');
       const input = document.getElementById('searchInput');
+      const btnClear = document.getElementById('btnClearSearch');
       if (!input) return;
-      input.value = plat;
-      document.getElementById('btnClearSearch').classList.remove('hidden');
+      input.value = String(plat).trim();
+      if (btnClear) btnClear.classList.remove('hidden');
       handleSearch();
       input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -1717,10 +1834,11 @@
       const tglStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
       const jamStr = formatTimeNow();
 
-      const total = members.length;
-      const lunasOnly = members.filter(m => m.status === 'LUNAS' && !m.isPenghuniFoba);
-      const penghuniOnly = members.filter(m => m.isPenghuniFoba || m.status === 'PENGHUNI');
-      const menunggakOnly = members.filter(m => m.status === 'MENUNGGAK');
+      const activeMembers = members.filter(m => isMemberActiveForCurrentPeriod(m));
+      const total = activeMembers.length;
+      const lunasOnly = activeMembers.filter(m => m.status === 'LUNAS' && !m.isPenghuniFoba);
+      const penghuniOnly = activeMembers.filter(m => m.isPenghuniFoba || m.status === 'PENGHUNI');
+      const menunggakOnly = activeMembers.filter(m => m.status === 'MENUNGGAK');
 
       // Urutkan Menunggak dari jumlah & nominal tunggakan paling banyak (atas) ke paling sedikit (bawah)
       menunggakOnly.sort((a, b) => {
