@@ -76,13 +76,6 @@
       background: #f1f5f9;
       border: 1.5px solid #cbd5e1;
     }
-    @keyframes spin-slow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .animate-spin-sync {
-      animation: spin-slow 0.9s linear infinite;
-    }
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -289,7 +282,7 @@
     <!-- 3. MEMBER DETAIL VIEW (Hidden until matched) -->
     <div id="memberDetailContainer" class="hidden space-y-3 fade-in-up">
       <!-- Unified Minimalist Member Card + Collapsible Billing Section -->
-      <section class="relative overflow-hidden card-surface rounded-3xl p-4 sm:p-5 space-y-3.5 border-2 border-emerald-500 uppercase">
+      <section id="memberCardCapture" class="relative overflow-hidden card-surface rounded-3xl p-4 sm:p-5 space-y-3.5 border-2 border-emerald-500 uppercase">
         <!-- Decorative Top Accent -->
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-emerald-700 to-teal-600"></div>
 
@@ -375,7 +368,7 @@
           <!-- Payment Recap Grid (Okt 2026 - Des 2027) -->
           <div class="rounded-2xl p-3.5 bg-slate-200/70 border-2 border-slate-400 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <span id="rekapGridTitle" class="text-[10px] font-extrabold tracking-wider uppercase text-slate-900">Rekap Bayar (Okt 2026 – Des 2027)</span>
+              <span id="rekapGridTitle" class="text-[10px] font-extrabold tracking-wider uppercase text-slate-900">Rekap Bayar</span>
             </div>
             <div id="rekapMonthsGrid" class="grid grid-cols-4 gap-2">
               <!-- Populated dynamically via JS -->
@@ -391,6 +384,17 @@
             </svg>
             <span id="btnWhatsAppText">Kirim Konfirmasi Lunas WA</span>
           </a>
+
+          <!-- Download Digital Member Card (Canvas 2D) -->
+          <button id="btnDownloadCardPng" type="button" onclick="downloadMemberCardCanvas()"
+            class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-md cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Simpan Kartu Member</span>
+          </button>
         </div>
       </section>
     </div>
@@ -829,10 +833,6 @@
       return digits;
     }
 
-    function isMonthOnOrBeforeCurrent(monthKey) {
-      return monthKey <= getCurrentPeriod().key;
-    }
-
     function applyDynamicPeriodLabels() {
       const p = getCurrentPeriod();
       const setTxt = (id, txt) => {
@@ -1068,8 +1068,18 @@
         // Count arrears up to current active month (bulan berjalan baru dianggap menunggak jika lewat tanggal 5)
         let tunggakanBulan = 0;
         const todayDate = new Date().getDate();
+        let maxMonthKeyForTerminated = null;
+        if (isDiberhentikan) {
+          const termDate = parseIndonesianDateToObj(tanggalDiberhentikan);
+          if (termDate) {
+            maxMonthKeyForTerminated = `${termDate.getFullYear()}-${String(termDate.getMonth() + 1).padStart(2, '0')}`;
+          }
+        }
         if (!isPenghuniFoba) {
           RECAP_MONTHS.forEach(m => {
+            if (isDiberhentikan && maxMonthKeyForTerminated && m.key > maxMonthKeyForTerminated) {
+              return;
+            }
             const isPastMonth = m.key < activePeriod.key;
             const isCurrentMonthOverdue = (m.key === activePeriod.key) && (todayDate > 5);
             if (isPastMonth || isCurrentMonthOverdue) {
@@ -1301,9 +1311,12 @@
     // SEARCH & MEMBER DETAIL RENDERING
     // =========================================================================
     function handleSearch() {
-      const rawQuery = document.getElementById('searchInput').value.trim();
+      const searchInputEl = document.getElementById('searchInput');
       const detailContainer = document.getElementById('memberDetailContainer');
       const notFoundCard = document.getElementById('notFoundCard');
+      if (!searchInputEl || !detailContainer || !notFoundCard) return;
+
+      const rawQuery = searchInputEl.value.trim();
 
       if (!rawQuery) {
         detailContainer.classList.add('hidden');
@@ -1334,19 +1347,26 @@
       } else {
         selectedMemberPlat = null;
         detailContainer.classList.add('hidden');
-        document.getElementById('notFoundText').textContent = `Plat atau nama "${rawQuery.toUpperCase()}" tidak terdaftar dalam database member parkir aktif.`;
+        const notFoundTextEl = document.getElementById('notFoundText');
+        if (notFoundTextEl) {
+          notFoundTextEl.textContent = `Plat atau nama "${rawQuery.toUpperCase()}" tidak terdaftar dalam database member parkir aktif.`;
+        }
         notFoundCard.classList.remove('hidden');
       }
     }
 
     function clearSearch() {
       const input = document.getElementById('searchInput');
-      input.value = '';
-      document.getElementById('btnClearSearch').classList.add('hidden');
-      document.getElementById('memberDetailContainer').classList.add('hidden');
-      document.getElementById('notFoundCard').classList.add('hidden');
+      const btnClear = document.getElementById('btnClearSearch');
+      const detailContainer = document.getElementById('memberDetailContainer');
+      const notFoundCard = document.getElementById('notFoundCard');
+
+      if (input) input.value = '';
+      if (btnClear) btnClear.classList.add('hidden');
+      if (detailContainer) detailContainer.classList.add('hidden');
+      if (notFoundCard) notFoundCard.classList.add('hidden');
       selectedMemberPlat = null;
-      input.focus();
+      if (input) input.focus();
     }
 
     function toggleTagihanSection(forceState = null) {
@@ -1429,7 +1449,7 @@
         }
         headline.classList.remove('hidden');
         headline.textContent = `DIBERHENTIKAN — EX-MEMBER`;
-        subtext.textContent = `Tanggal Diberhentikan: ${m.tanggalDiberhentikan || '28 DESEMBER 2026'} • Sisa Tunggakan: ${m.tunggakanBulan} Bulan (${formatRupiah(m.tunggakanBulan * m.tarif)})`;
+        subtext.textContent = `Sisa Tunggakan: ${m.tunggakanBulan} Bulan (${formatRupiah(m.tunggakanBulan * m.tarif)})`;
         subtext.className = 'text-xs font-semibold mt-1 text-red-600';
 
         amountLabel.textContent = 'Status Keanggotaan';
@@ -1694,7 +1714,6 @@
     }
 
     function refreshAllViews() {
-      const activePeriod = getCurrentPeriod();
       const activeMembers = members.filter(m => isMemberActiveForCurrentPeriod(m));
       const total = activeMembers.length;
       const lunasOnly = activeMembers.filter(m => m.status === 'LUNAS' && !m.isPenghuniFoba);
@@ -2028,6 +2047,364 @@
     function closePrintPreviewMode() {
       const el = document.getElementById('printReportArea');
       if (el) el.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // CANVAS 2D MEMBER CARD GENERATOR (100% Crisp & Pixel-Perfect PNG)
+    // =========================================================================
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function downloadMemberCardCanvas() {
+      if (!selectedMemberPlat) {
+        showToast('Pilih member terlebih dahulu.');
+        return;
+      }
+      const normSel = normalizePlate(selectedMemberPlat);
+      const m = members.find(item => (item.platsList || [item.plat]).some(p => normalizePlate(p) === normSel));
+      if (!m) {
+        showToast('Data member tidak ditemukan.');
+        return;
+      }
+
+      const activePeriod = getCurrentPeriod();
+      const now = new Date();
+      const isDiberhentikan = Boolean(m.isDiberhentikan || m.status === 'DIBERHENTIKAN');
+      const isPenghuni = Boolean(m.isPenghuniFoba || m.status === 'PENGHUNI');
+      const isLunas = m.status === 'LUNAS' || isPenghuni;
+
+      // Tentukan daftar bulan yang tampil pada grid rekap bayar
+      let maxMonthKeyForTerminated = null;
+      if (isDiberhentikan) {
+        const termDate = parseIndonesianDateToObj(m.tanggalDiberhentikan || '28 DESEMBER 2026');
+        if (termDate) {
+          maxMonthKeyForTerminated = `${termDate.getFullYear()}-${String(termDate.getMonth() + 1).padStart(2, '0')}`;
+        }
+      }
+      const visibleMonths = RECAP_MONTHS.filter(item => {
+        const meta = m.paymentMeta && m.paymentMeta[item.key];
+        const isPaid = Boolean(m.payments && m.payments[item.key]);
+        const isPenghuniCell = Boolean(meta && meta.isPenghuniFoba) || isPenghuni;
+        const isNotApplicable = Boolean(meta && meta.isNotApplicable);
+        const isCurrentOrPast = item.key <= activePeriod.key;
+        if (isDiberhentikan && maxMonthKeyForTerminated && item.key > maxMonthKeyForTerminated) return false;
+        if (isPaid && !isPenghuniCell) return true;
+        if (isCurrentOrPast && !isNotApplicable) return true;
+        return false;
+      });
+
+      const cols = 4;
+      const rowsCount = Math.max(1, Math.ceil(visibleMonths.length / cols));
+      const hasNote = Boolean(m.catatan);
+
+      // Ukuran logis kanvas (di-scale 2x agar tajam di Retina/HP)
+      const W = 720;
+      const pad = 36;
+      const cardX = 24;
+      const cardY = 24;
+      const cardW = W - 48;
+      const gridH = rowsCount * 76 + (rowsCount - 1) * 12;
+      const noteH = hasNote ? 56 : 0;
+      const recapBoxH = 54 + gridH + (hasNote ? noteH + 14 : 0) + 22;
+      // Tambahkan ruang ekstra agar kotak Rekap Bayar dan footer tidak menumpuk
+      const cardH = 506 + recapBoxH + 58;
+      const H = cardH + 48;
+
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // Background kanvas luar
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, W, H);
+
+      // Kartu utama
+      roundRectPath(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#10b981';
+      ctx.stroke();
+
+      // Clip top accent bar
+      ctx.save();
+      roundRectPath(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.clip();
+      const grad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY);
+      grad.addColorStop(0, '#10b981');
+      grad.addColorStop(0.5, '#047857');
+      grad.addColorStop(1, '#0d9488');
+      ctx.fillStyle = grad;
+      ctx.fillRect(cardX, cardY, cardW, 10);
+      ctx.restore();
+
+      const innerX = cardX + pad;
+      const innerW = cardW - pad * 2;
+      let y = cardY + 34;
+
+      // Baris 1: Badge Terdaftar & Status
+      ctx.font = '800 14px Inter, system-ui, -apple-system, sans-serif';
+      const regText = isDiberhentikan ? '● TIDAK TERDAFTAR' : '● TERDAFTAR';
+      const regW = ctx.measureText(regText).width + 28;
+      roundRectPath(ctx, innerX, y, regW, 34, 17);
+      ctx.fillStyle = isDiberhentikan ? '#fef2f2' : '#ecfdf5';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = isDiberhentikan ? '#fca5a5' : '#6ee7b7';
+      ctx.stroke();
+      ctx.fillStyle = isDiberhentikan ? '#b91c1c' : '#047857';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillText(regText, innerX + 14, y + 17);
+
+      // Badge kanan atas
+      let badgeTitle = 'LUNAS';
+      let badgeSub = '';
+      let badgeBg = '#d1fae5', badgeBorder = '#34d399', badgeText = '#065f46';
+      if (isDiberhentikan) {
+        badgeTitle = 'DIBERHENTIKAN';
+        badgeSub = (m.tanggalDiberhentikan || '28 Desember 2026').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+        badgeBg = '#1e293b'; badgeBorder = '#334155'; badgeText = '#ffffff';
+      } else if (isPenghuni) {
+        badgeTitle = 'PENGHUNI / ALUMNI / KHUSUS';
+        badgeBg = '#fde68a'; badgeBorder = '#d97706'; badgeText = '#78350f';
+      } else if (!isLunas) {
+        badgeTitle = 'MENUNGGAK';
+        badgeBg = '#fee2e2'; badgeBorder = '#f87171'; badgeText = '#991b1b';
+      }
+      ctx.font = '800 13px Inter, system-ui, -apple-system, sans-serif';
+      const bW = Math.max(ctx.measureText(badgeTitle).width + 30, badgeSub ? 150 : 100);
+      const bH = badgeSub ? 46 : 34;
+      const bX = innerX + innerW - bW;
+      roundRectPath(ctx, bX, y - (badgeSub ? 6 : 0), bW, bH, badgeSub ? 14 : 17);
+      ctx.fillStyle = badgeBg;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = badgeBorder;
+      ctx.stroke();
+      ctx.fillStyle = badgeText;
+      ctx.textAlign = 'center';
+      ctx.fillText(badgeTitle, bX + bW / 2, y + (badgeSub ? 10 : 17));
+      if (badgeSub) {
+        ctx.font = 'italic 500 11px Inter, system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(badgeSub, bX + bW / 2, y + 27);
+      }
+
+      // Baris 2: Nama Pemilik & Plat Nomor
+      y += 72;
+      ctx.textAlign = 'left';
+      ctx.font = '700 12px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.fillText('NAMA PEMILIK', innerX, y);
+      ctx.font = '800 28px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(String(m.nama || '-').toUpperCase().slice(0, 22), innerX, y + 28);
+
+      const platBoxW = 210;
+      const platBoxX = innerX + innerW - platBoxW;
+      roundRectPath(ctx, platBoxX, y - 10, platBoxW, 66, 16);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.font = '700 11px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('PLAT NOMOR', platBoxX + platBoxW / 2, y + 10);
+      ctx.font = '800 23px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(String(m.plat || '-').toUpperCase(), platBoxX + platBoxW / 2, y + 36);
+
+      // Baris 3: Jenis & Warna
+      y += 76;
+      const halfW = (innerW - 14) / 2;
+      roundRectPath(ctx, innerX, y, halfW, 64, 14);
+      ctx.fillStyle = '#f1f5f9'; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.font = '700 11px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = '#64748b';
+      ctx.fillText('JENIS / MERK', innerX + halfW / 2, y + 20);
+      ctx.font = '800 18px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = '#0f172a';
+      ctx.fillText(String(m.jenis || '-').toUpperCase(), innerX + halfW / 2, y + 43);
+
+      roundRectPath(ctx, innerX + halfW + 14, y, halfW, 64, 14);
+      ctx.fillStyle = '#f1f5f9'; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.font = '700 11px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = '#64748b';
+      ctx.fillText('WARNA', innerX + halfW + 14 + halfW / 2, y + 20);
+      ctx.font = '800 18px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = '#0f172a';
+      ctx.fillText(String(m.warna || '-').toUpperCase(), innerX + halfW + 14 + halfW / 2, y + 43);
+
+      // Baris 4: No. HP
+      y += 76;
+      roundRectPath(ctx, innerX, y, innerW, 50, 14);
+      ctx.fillStyle = '#f1f5f9'; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.font = '700 12px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = '#64748b';
+      ctx.fillText('NO. HP', innerX + 18, y + 25);
+      ctx.textAlign = 'right';
+      ctx.font = '800 18px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = '#0f172a';
+      ctx.fillText(String(m.hp || '-'), innerX + innerW - 18, y + 25);
+
+      // Garis pemisah
+      y += 72;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(innerX, y);
+      ctx.lineTo(innerX + innerW, y);
+      ctx.stroke();
+
+      // Headline & Subtext Tagihan
+      y += 26;
+      ctx.textAlign = 'left';
+      let headlineTxt = `LUNAS — ${activePeriod.labelUpper}`;
+      let subTxt = `Tunggakan: 0 Bulan (Rp 0) • Tarif ${formatRupiah(m.tarif)}/bln`;
+      let subColor = '#065f46';
+      let amtLbl = 'JUMLAH BAYAR';
+      let amtVal = formatRupiah(m.tarif);
+      let amtColor = '#047857';
+
+      if (isDiberhentikan) {
+        headlineTxt = 'DIBERHENTIKAN — EX-MEMBER';
+        subTxt = `Sisa Tunggakan: ${m.tunggakanBulan} Bulan (${formatRupiah(m.tunggakanBulan * m.tarif)})`;
+        subColor = '#dc2626';
+        amtLbl = 'STATUS KEANGGOTAAN';
+        amtVal = 'NON-AKTIF';
+        amtColor = '#334155';
+      } else if (isPenghuni) {
+        headlineTxt = 'BEBAS IURAN — UNIT KHUSUS';
+        subTxt = 'Penghuni / Alumni / Khusus • Tidak dikenakan tagihan bulanan';
+        subColor = '#b45309';
+        amtLbl = 'JUMLAH BAYAR';
+        amtVal = 'Rp 0';
+        amtColor = '#d97706';
+      } else if (!isLunas) {
+        headlineTxt = `MENUNGGAK — ${m.tunggakanBulan} BULAN`;
+        subTxt = `Total Tunggakan: ${formatRupiah(m.tunggakanBulan * m.tarif)} • Tarif ${formatRupiah(m.tarif)}/bln`;
+        subColor = '#dc2626';
+        amtLbl = 'TOTAL TAGIHAN';
+        amtVal = formatRupiah(m.tunggakanBulan * m.tarif);
+        amtColor = '#dc2626';
+      }
+
+      ctx.font = '800 24px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#020617';
+      ctx.fillText(headlineTxt, innerX, y + 4);
+      ctx.font = '700 14px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = subColor;
+      ctx.fillText(subTxt.toUpperCase(), innerX, y + 30);
+
+      // Amount Box
+      y += 52;
+      roundRectPath(ctx, innerX, y, innerW, 82, 18);
+      ctx.fillStyle = '#e2e8f0'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#64748b'; ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.font = '800 12px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = '#1e293b';
+      ctx.fillText(amtLbl, innerX + 20, y + 26);
+      ctx.font = '800 30px Inter, system-ui, -apple-system, sans-serif'; ctx.fillStyle = amtColor;
+      ctx.fillText(amtVal, innerX + 20, y + 56);
+
+      // Rekap Bayar Box
+      y += 98;
+      roundRectPath(ctx, innerX, y, innerW, recapBoxH, 18);
+      ctx.fillStyle = '#e2e8f0'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#94a3b8'; ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '800 13px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('REKAP BAYAR', innerX + 20, y + 28);
+
+      const cellGap = 12;
+      const cellW = (innerW - 40 - cellGap * (cols - 1)) / cols;
+      const cellH = 76;
+      const gridStartY = y + 48;
+
+      visibleMonths.forEach((item, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const cx = innerX + 20 + col * (cellW + cellGap);
+        const cy = gridStartY + row * (cellH + cellGap);
+
+        const meta = m.paymentMeta && m.paymentMeta[item.key];
+        const isPaid = Boolean(m.payments && m.payments[item.key]);
+        const isPenghuniCell = Boolean(meta && meta.isPenghuniFoba) || isPenghuni;
+        const isActiveMonth = item.key === activePeriod.key;
+        const isFuture = item.key > activePeriod.key;
+
+        let cBg = '#fecaca', cBorder = '#dc2626', cTitle = '#450a0a', cSub = '#7f1d1d', cLabel = 'BELUM';
+        if (isPenghuniCell) {
+          cBg = '#fde68a'; cBorder = '#d97706'; cTitle = '#451a03'; cSub = '#78350f'; cLabel = 'FREE';
+        } else if (isPaid) {
+          cBg = '#a7f3d0'; cBorder = '#059669'; cTitle = '#022c22'; cSub = '#064e3b'; cLabel = 'LUNAS';
+        } else if (isFuture) {
+          cBg = '#cbd5e1'; cBorder = '#64748b'; cTitle = '#0f172a'; cSub = '#1e293b'; cLabel = 'BELUM BAYAR';
+        } else if (isActiveMonth && (now.getDate() <= 5 || now.getDate() >= 28)) {
+          cBg = '#fde68a'; cBorder = '#d97706'; cTitle = '#451a03'; cSub = '#78350f'; cLabel = 'BELUM BAYAR';
+        }
+
+        roundRectPath(ctx, cx, cy, cellW, cellH, 14);
+        ctx.fillStyle = cBg; ctx.fill();
+        ctx.lineWidth = isActiveMonth ? 3 : 2; ctx.strokeStyle = cBorder; ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '800 16px Inter, system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = cTitle;
+        ctx.fillText(item.label.toUpperCase(), cx + cellW / 2, cy + 28);
+        ctx.font = '800 12px Inter, system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = cSub;
+        ctx.fillText(cLabel, cx + cellW / 2, cy + 52);
+      });
+
+      if (hasNote) {
+        const ny = gridStartY + gridH + 14;
+        roundRectPath(ctx, innerX + 20, ny, innerW - 40, noteH, 14);
+        ctx.fillStyle = '#d1fae5'; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = '#10b981'; ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.font = '700 14px Inter, system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = '#064e3b';
+        ctx.fillText(`CATATAN: ${String(m.catatan).toUpperCase()}`, innerX + 38, ny + noteH / 2);
+      }
+
+      // Footer Kartu
+      ctx.textAlign = 'center';
+      ctx.font = '600 12px Inter, system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.fillText(`ePortal Parkir FOBA • Dicetak ${now.toLocaleDateString('id-ID')} ${formatTimeNow()}`, W / 2, cardY + cardH - 26);
+
+      // Unduh sebagai PNG
+      const safePlatFile = normalizePlate(m.plat) || 'MEMBER';
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          showToast('Gagal membuat gambar kartu.');
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Kartu_Parkir_FOBA_${safePlatFile}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Kartu member berhasil disimpan!');
+      }, 'image/png');
     }
 
     // =========================================================================
