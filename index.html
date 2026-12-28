@@ -293,7 +293,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               TERDAFTAR
             </span>
-            <span id="detailRoleLabel" class="text-[9.5px] font-bold tracking-wider uppercase text-slate-500 truncate">Member Parkir</span>
+            <span id="detailRoleLabel" class="text-[9.5px] font-bold tracking-wider uppercase text-slate-500 truncate">Member Mobil</span>
           </div>
           <span id="detailHeaderStatusBadge" class="px-2.5 py-0.5 rounded-full text-[9.5px] font-extrabold uppercase tracking-wider shrink-0">
             LUNAS
@@ -420,7 +420,7 @@
     <!-- 4. SUMMARY PANEL — BULAN BERJALAN -->
     <section class="card-surface rounded-3xl p-4 sm:p-5 space-y-4">
       <div>
-        <h2 id="summaryHeadingTitle" class="text-[16px] font-extrabold text-slate-900 tracking-tight">Ringkasan — DESEMBER 2026</h2>
+        <h2 id="summaryHeadingTitle" class="text-[16px] font-extrabold text-slate-900 tracking-tight">Ringkasan — Bulan Berjalan</h2>
         <p class="text-[11.5px] text-slate-500 mt-0.5">Ketuk kartu untuk melihat daftar unit.</p>
       </div>
 
@@ -440,7 +440,7 @@
         <!-- Lunas Bulan Berjalan -->
         <button type="button" id="cardLunas" onclick="selectSummaryFilter('lunas')"
           class="text-left p-3.5 rounded-2xl bg-emerald-200/85 border-2 border-emerald-600 hover:border-emerald-700 hover:bg-emerald-200 transition cursor-pointer relative shadow-xs">
-          <div id="cardLunasLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">Lunas Des 2026</div>
+          <div id="cardLunasLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">Lunas Bulan Ini</div>
           <div id="sumLunas" class="text-2xl font-extrabold text-emerald-900 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
             <span class="text-[10.5px] font-semibold text-emerald-900">Sudah bayar</span>
@@ -451,7 +451,7 @@
         <!-- Menunggak Bulan Berjalan -->
         <button type="button" id="cardMenunggak" onclick="selectSummaryFilter('menunggak')"
           class="text-left p-3.5 rounded-2xl bg-red-200/85 border-2 border-red-600 hover:border-red-700 hover:bg-red-200 transition cursor-pointer relative shadow-xs">
-          <div id="cardMenunggakLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-red-950">Menunggak Des 2026</div>
+          <div id="cardMenunggakLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-red-950">Menunggak Bulan Ini</div>
           <div id="sumMenunggak" class="text-2xl font-extrabold text-red-900 mt-1.5 leading-none tabular-nums">0</div>
           <div class="flex items-center justify-between mt-2">
             <span class="text-[10.5px] font-semibold text-red-900">Perlu tindak lanjut</span>
@@ -462,7 +462,7 @@
         <!-- Total Masuk Bulan Berjalan -->
         <button type="button" id="cardMasuk" onclick="selectSummaryFilter('lunas')"
           class="text-left p-3.5 rounded-2xl bg-emerald-200/85 border-2 border-emerald-600 hover:border-emerald-700 hover:bg-emerald-200 transition cursor-pointer relative shadow-xs">
-          <div id="cardMasukLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">Total Masuk Des 2026</div>
+          <div id="cardMasukLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">Total Masuk Bulan Ini</div>
           <div id="sumTotalMasuk" class="text-[16.5px] sm:text-[17.5px] font-extrabold text-emerald-900 mt-2 leading-none truncate tabular-nums">Rp 0</div>
           <div class="flex items-center justify-between mt-2.5">
             <span class="text-[10px] font-semibold text-emerald-900">Kas bulan ini</span>
@@ -665,6 +665,22 @@
     const CSV_LOG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkVD4_NFNFHTS5GceRsIZXqKWzvi4b1kvtPkf1x9GYSO0KlV_hF3SNIvrzymWu8_o4ae0paBmnhu00/pub?gid=1924078118&single=true&output=csv';
     const SYNC_INTERVAL_SECONDS = 60; // Auto-update setiap 1 menit
     const DEFAULT_TARIF = 400000;
+    const DEFAULT_TARIF_MOTOR = 100000;
+
+    function isMotorVehicle(jenisStr) {
+      const upper = String(jenisStr || '').toUpperCase();
+      if (!upper || upper === '-') return false;
+      const motorKeywords = [
+        'MOTOR', 'SPD MOTOR', 'SEPEDA MOTOR',
+        'BEAT', 'VARIO', 'SCOOPY', 'GENIO', 'SPACY', 'SUPRA', 'REVO', 'BLADE', 'SONIC', 'CBR', 'CB150', 'CB 150', 'PCX', 'ADV', 'STYLO', 'VERZA', 'TIGER', 'MEGAPRO', 'GL PRO',
+        'NMAX', 'N-MAX', 'AEROX', 'LEXI', 'MIO', 'FINO', 'FAZZIO', 'FILANO', 'XRIDE', 'X-RIDE', 'XMAX', 'X-MAX', 'R15', 'R25', 'VIXION', 'MX KING', 'JUPITER', 'VEGA', 'FIZR', 'RX KING', 'BYSN', 'BYSON', 'SCORPIO', 'MT15', 'MT25', 'XSR',
+        'SATRIA', 'GSX', 'NEX', 'ADDRESS', 'SPIN', 'SMASH', 'SHOGUN', 'BURGMAN', 'THUNDER',
+        'NINJA', 'KLX', 'D-TRACKER', 'W175', 'Z250', 'VERSYS',
+        'VESPA', 'PIAGGIO', 'PRIMAVERA', 'SPRINT', 'LX', 'GTS', 'LIBERTY',
+        'DUCATI', 'HARLEY', 'TRIUMPH', 'BENELLI', 'ROYAL ENFIELD', 'ALVA', 'POLYTRON', 'GESITS', 'UNITED'
+      ];
+      return motorKeywords.some(k => upper.includes(k));
+    }
 
     // 15 Months Recap Range (Okt 2026 - Des 2027)
     const RECAP_MONTHS = [
@@ -1022,8 +1038,9 @@
         const warnaVal = colWarna !== -1 ? (r[colWarna] || '').trim() : '-';
         const ketVal = colKet !== -1 ? (r[colKet] || '').trim() : '';
 
-        // Parse custom tariff from TARIF KHUSUS column (defaults to 400.000)
-        let tarif = DEFAULT_TARIF;
+        // Parse custom tariff from TARIF KHUSUS column (defaults to 100.000 for motor, 400.000 for mobil)
+        const isMotor = isMotorVehicle(jenisVal);
+        let tarif = isMotor ? DEFAULT_TARIF_MOTOR : DEFAULT_TARIF;
         if (colTarif !== -1 && r[colTarif]) {
           const rawTarif = String(r[colTarif]).trim();
           const digits = rawTarif.replace(/\D/g, '');
@@ -1271,20 +1288,25 @@
           members = FALLBACK_MEMBERS;
         }
 
-        const countEl = document.getElementById('headerUnitCount');
-        const activeCount = members.filter(m => isMemberActiveForCurrentPeriod(m)).length;
-        if (countEl) countEl.textContent = `${activeCount} unit terdaftar`;
+        updateHeaderUnitCount();
         refreshAllViews();
       } catch (err) {
         if (members.length === 0) {
           members = FALLBACK_MEMBERS;
-          const countEl = document.getElementById('headerUnitCount');
-          const activeCount = members.filter(m => isMemberActiveForCurrentPeriod(m)).length;
-          if (countEl) countEl.textContent = `${activeCount} unit terdaftar`;
+          updateHeaderUnitCount();
           refreshAllViews();
         }
         if (isManual) showToast('Gagal memuat data terbaru, menampilkan data tersimpan.');
       }
+    }
+
+    function updateHeaderUnitCount() {
+      const countEl = document.getElementById('headerUnitCount');
+      if (!countEl) return;
+      const activeMembersForCount = members.filter(m => isMemberActiveForCurrentPeriod(m));
+      const motorCount = activeMembersForCount.filter(m => isMotorVehicle(m.jenis)).length;
+      const mobilCount = activeMembersForCount.length - motorCount;
+      countEl.textContent = `${mobilCount} Mobil • ${motorCount} Motor`;
     }
 
     function startCountdownTimer() {
@@ -1384,13 +1406,18 @@
     }
 
     function renderMemberDetail(m) {
+      if (!m) return;
       const activePeriod = getCurrentPeriod();
       toggleTagihanSection(false);
-      document.getElementById('detailPlat').textContent = m.plat || '-';
-      document.getElementById('detailJenis').textContent = m.jenis || '-';
-      document.getElementById('detailNama').textContent = m.nama || '-';
-      document.getElementById('detailWarna').textContent = m.warna || '-';
-      document.getElementById('detailHp').textContent = m.hp || '-';
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('detailPlat', m.plat || '-');
+      setTxt('detailJenis', m.jenis || '-');
+      setTxt('detailNama', m.nama || '-');
+      setTxt('detailWarna', m.warna || '-');
+      setTxt('detailHp', m.hp || '-');
       const hpLinkEl = document.getElementById('detailHpLink');
       const waPhoneDirect = formatWhatsAppPhone(m.hp);
       if (hpLinkEl) {
@@ -1432,11 +1459,14 @@
         } else if (isPenghuni) {
           roleLabel.textContent = '';
           roleLabel.className = 'hidden';
+        } else if (isMotorVehicle(m.jenis) && m.tarif === DEFAULT_TARIF_MOTOR) {
+          roleLabel.textContent = 'Member Motor';
+          roleLabel.className = 'text-[9.5px] font-bold tracking-wider uppercase text-sky-700';
         } else if (m.tarif !== DEFAULT_TARIF) {
           roleLabel.textContent = `Tarif Khusus (${formatRupiah(m.tarif)}/bln)`;
           roleLabel.className = 'text-[9.5px] font-bold tracking-wider uppercase text-amber-700';
         } else {
-          roleLabel.textContent = 'Member Parkir';
+          roleLabel.textContent = 'Member Mobil';
           roleLabel.className = 'text-[9.5px] font-bold tracking-wider uppercase text-slate-500';
         }
       }
