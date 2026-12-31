@@ -18,23 +18,6 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              950: '#040d0a',
-              900: '#07140f',
-              850: '#091a14',
-              800: '#0b1f17',
-              750: '#0e261d',
-              700: '#133126',
-              600: '#1a3c2f',
-              500: '#245240',
-            },
-            emeraldAccent: {
-              400: '#34d399',
-              500: '#16c784',
-              600: '#10b981',
-            }
           }
         }
       }
@@ -59,13 +42,6 @@
     ::-webkit-scrollbar-thumb {
       background: rgba(15, 23, 42, 0.16);
       border-radius: 9999px;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
     }
     .card-surface {
       background: #ffffff;
@@ -134,8 +110,7 @@
       }
       #appScreenWrapper,
       #bottomNavbar,
-      #toast,
-      #printPreviewToolbar {
+      #toast {
         display: none !important;
       }
       #printReportArea {
@@ -566,22 +541,9 @@
   </nav>
 
   <!-- =========================================================================
-       PRINTABLE A4 REPORT CONTAINER (Visible during print or preview)
+       PRINTABLE A4 REPORT CONTAINER (Visible during print or PDF export)
        ========================================================================= -->
   <div id="printReportArea" class="hidden bg-white text-gray-900 font-sans">
-    <!-- Action Toolbar for Preview Mode (Automatically hidden when printing) -->
-    <div id="printPreviewToolbar" class="hidden sticky top-0 z-50 bg-gray-900 text-white px-4 py-3 mb-4 flex items-center justify-between gap-2 shadow-lg">
-      <span class="text-xs font-semibold">Pratinjau Laporan A4</span>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-xs cursor-pointer">
-          Cetak / Simpan PDF
-        </button>
-        <button type="button" onclick="closePrintPreviewMode()" class="px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-white font-semibold text-xs cursor-pointer">
-          Tutup ×
-        </button>
-      </div>
-    </div>
-
     <div id="printReportContent">
       <!-- Formal Kop / Document Header -->
       <div class="border-b-2 border-gray-900 pb-3 mb-4 flex items-end justify-between gap-4">
@@ -1117,7 +1079,7 @@
         }
 
         const platsList = platVal
-          ? platVal.split('/').map(p => p.trim()).filter(Boolean)
+          ? platVal.split(/[\/|,;]+/).map(p => p.trim()).filter(Boolean)
           : [];
 
         const payments = {};
@@ -1427,11 +1389,17 @@
 
       const normQuery = normalizePlate(rawQuery);
       const lowerQuery = rawQuery.toLowerCase();
+      const queryParts = rawQuery.split(/[\/|,;]+/).map(p => normalizePlate(p)).filter(Boolean);
 
-      // Priority 1: Exact normalized plate match (supports multi-plat slots)
-      let match = members.find(m =>
-        (m.platsList || [m.plat]).some(p => normalizePlate(p) === normQuery)
-      );
+      // Priority 1: Exact normalized plate match (supports multi-plat slots & full "PLAT1 / PLAT2" input)
+      let match = members.find(m => {
+        const list = (m.platsList && m.platsList.length > 0) ? m.platsList : [m.plat];
+        const normFullPlat = normalizePlate(m.plat);
+        if (normFullPlat && normFullPlat === normQuery) return true;
+        if (list.some(p => normalizePlate(p) === normQuery)) return true;
+        if (queryParts.length > 1 && queryParts.some(qp => list.some(p => normalizePlate(p) === qp))) return true;
+        return false;
+      });
 
       // Priority 2: Exact or partial name match only if query contains NO digits (prevents partial plate like "B15" matching randomly)
       if (!match && !/\d/.test(rawQuery)) {
@@ -1841,29 +1809,29 @@
       input.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function refreshAllViews() {
-      const rp = getSelectedReportPeriod();
-      const activeMembers = members.filter(m => {
-        const meta = m.paymentMeta && m.paymentMeta[rp.key];
+    // Helper tunggal untuk memfilter & menghitung status member sesuai periode laporan
+    function getMembersForReportPeriod(periodKey) {
+      return members.filter(m => {
+        const meta = m.paymentMeta && m.paymentMeta[periodKey];
         if (meta && meta.isNotApplicable) return false;
         if (m.isDiberhentikan || m.status === 'DIBERHENTIKAN') {
           const termDate = parseIndonesianDateToObj(m.tanggalDiberhentikan || '28 DESEMBER 2026');
           if (termDate) {
             const termKey = `${termDate.getFullYear()}-${String(termDate.getMonth() + 1).padStart(2, '0')}`;
-            if (rp.key > termKey) return false;
+            if (periodKey > termKey) return false;
           }
         }
         return true;
       }).map(m => {
-        const meta = (m.paymentMeta && m.paymentMeta[rp.key]) || {};
-        const isPaidMonth = Boolean(m.payments && m.payments[rp.key]);
+        const meta = (m.paymentMeta && m.paymentMeta[periodKey]) || {};
+        const isPaidMonth = Boolean(m.payments && m.payments[periodKey]);
         const isPenghuniMonth = Boolean(m.isPenghuniFoba || meta.isPenghuniFoba);
         const isPeriodeLaluMonth = Boolean(meta.isPeriodeLalu);
 
         let tunggakanMonth = 0;
         if (!isPenghuniMonth) {
           RECAP_MONTHS.forEach(item => {
-            if (item.key <= rp.key) {
+            if (item.key <= periodKey) {
               const im = m.paymentMeta && m.paymentMeta[item.key];
               const isNA = im && im.isNotApplicable;
               const isP = m.payments && m.payments[item.key];
@@ -1886,6 +1854,11 @@
           tunggakanBulan: tunggakanMonth
         };
       });
+    }
+
+    function refreshAllViews() {
+      const rp = getSelectedReportPeriod();
+      const activeMembers = getMembersForReportPeriod(rp.key);
 
       const total = activeMembers.length;
       const lunasOnly = activeMembers.filter(m => m.status === 'LUNAS' && !m.isPenghuniFoba);
@@ -1952,39 +1925,7 @@
       const container = document.getElementById('summaryListItems');
       if (!container) return;
 
-      const periodMembers = members.filter(m => {
-        const meta = m.paymentMeta && m.paymentMeta[rp.key];
-        if (meta && meta.isNotApplicable) return false;
-        if (m.isDiberhentikan || m.status === 'DIBERHENTIKAN') {
-          const termDate = parseIndonesianDateToObj(m.tanggalDiberhentikan || '28 DESEMBER 2026');
-          if (termDate) {
-            const termKey = `${termDate.getFullYear()}-${String(termDate.getMonth() + 1).padStart(2, '0')}`;
-            if (rp.key > termKey) return false;
-          }
-        }
-        return true;
-      }).map(m => {
-        const meta = (m.paymentMeta && m.paymentMeta[rp.key]) || {};
-        const isPaidMonth = Boolean(m.payments && m.payments[rp.key]);
-        const isPenghuniMonth = Boolean(m.isPenghuniFoba || meta.isPenghuniFoba);
-        let tunggakanMonth = 0;
-        if (!isPenghuniMonth) {
-          RECAP_MONTHS.forEach(item => {
-            if (item.key <= rp.key) {
-              const im = m.paymentMeta && m.paymentMeta[item.key];
-              const isNA = im && im.isNotApplicable;
-              const isP = m.payments && m.payments[item.key];
-              if (!isP && !isNA) tunggakanMonth++;
-            }
-          });
-        }
-        return {
-          ...m,
-          status: isPenghuniMonth ? 'PENGHUNI' : isPaidMonth ? 'LUNAS' : 'MENUNGGAK',
-          isPenghuniFoba: isPenghuniMonth,
-          tunggakanBulan: tunggakanMonth
-        };
-      });
+      const periodMembers = getMembersForReportPeriod(rp.key);
 
       let filtered = [];
       let title = '';
@@ -2085,52 +2026,7 @@
       const tglStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
       const jamStr = formatTimeNow();
 
-      // Filter member aktif untuk bulan laporan yang dipilih:
-      // Jika pada bulan tersebut bertanda "-" (isNotApplicable), dianggap BELUM TERDAFTAR
-      const activeMembers = members.filter(m => {
-        const meta = m.paymentMeta && m.paymentMeta[p.key];
-        if (meta && meta.isNotApplicable) return false;
-        if (m.isDiberhentikan || m.status === 'DIBERHENTIKAN') {
-          const termDate = parseIndonesianDateToObj(m.tanggalDiberhentikan || '28 DESEMBER 2026');
-          if (termDate) {
-            const termKey = `${termDate.getFullYear()}-${String(termDate.getMonth() + 1).padStart(2, '0')}`;
-            if (p.key > termKey) return false;
-          }
-        }
-        return true;
-      }).map(m => {
-        const meta = (m.paymentMeta && m.paymentMeta[p.key]) || {};
-        const isPaidMonth = Boolean(m.payments && m.payments[p.key]);
-        const isPenghuniMonth = Boolean(m.isPenghuniFoba || meta.isPenghuniFoba);
-        const isPeriodeLaluMonth = Boolean(meta.isPeriodeLalu);
-
-        // Hitung tunggakan sampai bulan laporan yang dipilih
-        let tunggakanMonth = 0;
-        if (!isPenghuniMonth) {
-          RECAP_MONTHS.forEach(item => {
-            if (item.key <= p.key) {
-              const im = m.paymentMeta && m.paymentMeta[item.key];
-              const isNA = im && im.isNotApplicable;
-              const isP = m.payments && m.payments[item.key];
-              if (!isP && !isNA) tunggakanMonth++;
-            }
-          });
-        }
-
-        const statusMonth = isPenghuniMonth
-          ? 'PENGHUNI'
-          : isPaidMonth
-            ? 'LUNAS'
-            : 'MENUNGGAK';
-
-        return {
-          ...m,
-          status: statusMonth,
-          isPenghuniFoba: isPenghuniMonth,
-          isPeriodeLaluDes: isPeriodeLaluMonth,
-          tunggakanBulan: tunggakanMonth
-        };
-      });
+      const activeMembers = getMembersForReportPeriod(p.key);
 
       const total = activeMembers.length;
       const lunasOnly = activeMembers.filter(m => m.status === 'LUNAS' && !m.isPenghuniFoba);
@@ -2342,11 +2238,6 @@
         window.print();
         cleanup();
       }
-    }
-
-    function closePrintPreviewMode() {
-      const el = document.getElementById('printReportArea');
-      if (el) el.classList.add('hidden');
     }
 
     // =========================================================================
